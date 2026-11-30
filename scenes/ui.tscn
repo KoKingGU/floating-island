@@ -41,7 +41,7 @@ theme_override_colors/font_color = Color(1, 0.95, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.13, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 18
-text = "WASD — идти    Shift — бежать    Удар: J / ЛКМ (держать — усиленный)    Пробел — кувырок    E — добивание"
+text = "WASD — идти    Shift — бежать    Удар: J / ЛКМ (держать — усиленный)    Пробел — уклонение    E — добивание"
 
 [node name="DeathScreen" type="ColorRect" parent="."]
 anchors_preset = 15

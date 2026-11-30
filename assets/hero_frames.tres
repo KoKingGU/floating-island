@@ -99,18 +99,6 @@ region = Rect2(320, 480, 160, 160)
 atlas = ExtResource("1")
 region = Rect2(480, 480, 160, 160)
 
-[sub_resource type="AtlasTexture" id="a_roll_down_4"]
-atlas = ExtResource("1")
-region = Rect2(640, 480, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_5"]
-atlas = ExtResource("1")
-region = Rect2(800, 480, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_6"]
-atlas = ExtResource("1")
-region = Rect2(960, 480, 160, 160)
-
 [sub_resource type="AtlasTexture" id="a_hurt_down_0"]
 atlas = ExtResource("1")
 region = Rect2(0, 640, 160, 160)
@@ -334,18 +322,6 @@ region = Rect2(320, 1920, 160, 160)
 [sub_resource type="AtlasTexture" id="a_roll_down_right_3"]
 atlas = ExtResource("1")
 region = Rect2(480, 1920, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_right_4"]
-atlas = ExtResource("1")
-region = Rect2(640, 1920, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_right_5"]
-atlas = ExtResource("1")
-region = Rect2(800, 1920, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_right_6"]
-atlas = ExtResource("1")
-region = Rect2(960, 1920, 160, 160)
 
 [sub_resource type="AtlasTexture" id="a_hurt_down_right_0"]
 atlas = ExtResource("1")
@@ -571,18 +547,6 @@ region = Rect2(320, 3360, 160, 160)
 atlas = ExtResource("1")
 region = Rect2(480, 3360, 160, 160)
 
-[sub_resource type="AtlasTexture" id="a_roll_right_4"]
-atlas = ExtResource("1")
-region = Rect2(640, 3360, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_right_5"]
-atlas = ExtResource("1")
-region = Rect2(800, 3360, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_right_6"]
-atlas = ExtResource("1")
-region = Rect2(960, 3360, 160, 160)
-
 [sub_resource type="AtlasTexture" id="a_hurt_right_0"]
 atlas = ExtResource("1")
 region = Rect2(0, 3520, 160, 160)
@@ -806,18 +770,6 @@ region = Rect2(320, 4800, 160, 160)
 [sub_resource type="AtlasTexture" id="a_roll_up_right_3"]
 atlas = ExtResource("1")
 region = Rect2(480, 4800, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_right_4"]
-atlas = ExtResource("1")
-region = Rect2(640, 4800, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_right_5"]
-atlas = ExtResource("1")
-region = Rect2(800, 4800, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_right_6"]
-atlas = ExtResource("1")
-region = Rect2(960, 4800, 160, 160)
 
 [sub_resource type="AtlasTexture" id="a_hurt_up_right_0"]
 atlas = ExtResource("1")
@@ -1043,18 +995,6 @@ region = Rect2(1920, 320, 160, 160)
 atlas = ExtResource("1")
 region = Rect2(2080, 320, 160, 160)
 
-[sub_resource type="AtlasTexture" id="a_roll_up_4"]
-atlas = ExtResource("1")
-region = Rect2(2240, 320, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_5"]
-atlas = ExtResource("1")
-region = Rect2(2400, 320, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_6"]
-atlas = ExtResource("1")
-region = Rect2(2560, 320, 160, 160)
-
 [sub_resource type="AtlasTexture" id="a_hurt_up_0"]
 atlas = ExtResource("1")
 region = Rect2(1600, 480, 160, 160)
@@ -1278,18 +1218,6 @@ region = Rect2(1920, 1760, 160, 160)
 [sub_resource type="AtlasTexture" id="a_roll_up_left_3"]
 atlas = ExtResource("1")
 region = Rect2(2080, 1760, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_left_4"]
-atlas = ExtResource("1")
-region = Rect2(2240, 1760, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_left_5"]
-atlas = ExtResource("1")
-region = Rect2(2400, 1760, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_up_left_6"]
-atlas = ExtResource("1")
-region = Rect2(2560, 1760, 160, 160)
 
 [sub_resource type="AtlasTexture" id="a_hurt_up_left_0"]
 atlas = ExtResource("1")
@@ -1515,18 +1443,6 @@ region = Rect2(1920, 3200, 160, 160)
 atlas = ExtResource("1")
 region = Rect2(2080, 3200, 160, 160)
 
-[sub_resource type="AtlasTexture" id="a_roll_left_4"]
-atlas = ExtResource("1")
-region = Rect2(2240, 3200, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_left_5"]
-atlas = ExtResource("1")
-region = Rect2(2400, 3200, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_left_6"]
-atlas = ExtResource("1")
-region = Rect2(2560, 3200, 160, 160)
-
 [sub_resource type="AtlasTexture" id="a_hurt_left_0"]
 atlas = ExtResource("1")
 region = Rect2(1600, 3360, 160, 160)
@@ -1750,18 +1666,6 @@ region = Rect2(1920, 4640, 160, 160)
 [sub_resource type="AtlasTexture" id="a_roll_down_left_3"]
 atlas = ExtResource("1")
 region = Rect2(2080, 4640, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_left_4"]
-atlas = ExtResource("1")
-region = Rect2(2240, 4640, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_left_5"]
-atlas = ExtResource("1")
-region = Rect2(2400, 4640, 160, 160)
-
-[sub_resource type="AtlasTexture" id="a_roll_down_left_6"]
-atlas = ExtResource("1")
-region = Rect2(2560, 4640, 160, 160)
 
 [sub_resource type="AtlasTexture" id="a_hurt_down_left_0"]
 atlas = ExtResource("1")
@@ -2721,7 +2625,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_down_0")
 }, {
 "duration": 1.0,
@@ -2730,21 +2634,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_down_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_down_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_6")
 }],
 "loop": false,
 "name": &"roll_down",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2943,7 +2838,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_down_right_0")
 }, {
 "duration": 1.0,
@@ -2952,21 +2847,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_down_right_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_down_right_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_right_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_right_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_right_6")
 }],
 "loop": false,
 "name": &"roll_down_right",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3165,7 +3051,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_right_0")
 }, {
 "duration": 1.0,
@@ -3174,21 +3060,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_right_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_right_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_right_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_right_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_right_6")
 }],
 "loop": false,
 "name": &"roll_right",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3387,7 +3264,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_up_right_0")
 }, {
 "duration": 1.0,
@@ -3396,21 +3273,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_up_right_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_up_right_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_right_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_right_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_right_6")
 }],
 "loop": false,
 "name": &"roll_up_right",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3609,7 +3477,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_up_0")
 }, {
 "duration": 1.0,
@@ -3618,21 +3486,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_up_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_up_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_6")
 }],
 "loop": false,
 "name": &"roll_up",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3831,7 +3690,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_up_left_0")
 }, {
 "duration": 1.0,
@@ -3840,21 +3699,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_up_left_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_up_left_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_left_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_left_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_up_left_6")
 }],
 "loop": false,
 "name": &"roll_up_left",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -4053,7 +3903,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_left_0")
 }, {
 "duration": 1.0,
@@ -4062,21 +3912,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_left_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_left_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_left_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_left_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_left_6")
 }],
 "loop": false,
 "name": &"roll_left",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -4275,7 +4116,7 @@ animations = [{
 "speed": 14.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("a_roll_down_left_0")
 }, {
 "duration": 1.0,
@@ -4284,21 +4125,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a_roll_down_left_2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("a_roll_down_left_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_left_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_left_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("a_roll_down_left_6")
 }],
 "loop": false,
 "name": &"roll_down_left",
-"speed": 16.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,

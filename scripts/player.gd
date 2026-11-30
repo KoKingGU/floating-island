@@ -59,8 +59,6 @@ const SWORD_STATS: Array[Dictionary] = [
 ]
 const SWORD_CHARGED := {"damage": 40.0, "reach": 96.0, "arc": 220.0}
 const WAVE_DAMAGE := 45.0
-## Выносливость за каждый удар серии.
-const ATTACK_COSTS: Array[float] = [10.0, 12.0, 18.0]
 const Wave := preload("res://scripts/wave.gd")
 
 ## Серия из трёх ударов по порядку.
@@ -183,7 +181,7 @@ func _move(delta: float) -> void:
 	if _wants_roll():
 		_start_roll()
 		return
-	if Input.is_action_just_pressed("attack") and stamina > 0.0:
+	if Input.is_action_just_pressed("attack"):
 		# Нажали вовремя — следующий удар серии, иначе серия начинается заново.
 		_start_charge((_combo_step + 1) % COMBO.size() if _combo_timer > 0.0 else 0)
 		return
@@ -246,7 +244,9 @@ func _start_attack(step: int, charged: bool = false) -> void:
 	_charged = charged
 	_hit_done = false
 	_wave_done = false
-	_spend(charged_cost if charged else ATTACK_COSTS[step])
+	# Обычные удары бесплатны, выносливость тратит только усиленный.
+	if charged:
+		_spend(charged_cost)
 	attack_power = 4.0 if charged else float(COMBO[step]["power"])
 	velocity *= 0.3
 	sprite.speed_scale = 1.0
@@ -289,7 +289,7 @@ func _attack(delta: float) -> void:
 	# Нажатие во время удара запоминается.
 	if has_next and Input.is_action_just_pressed("attack"):
 		_combo_queued = true
-	if _combo_queued and sprite.frame >= int(hit["chain"]) and stamina > 0.0:
+	if _combo_queued and sprite.frame >= int(hit["chain"]):
 		_continue_combo()
 		return
 
@@ -363,7 +363,7 @@ func _charge(delta: float) -> void:
 		return
 	_charge_timer += delta
 	if not Input.is_action_pressed("attack"):
-		if _charge_timer >= charge_time:
+		if _charge_timer >= charge_time and stamina > 0.0:
 			_start_attack(COMBO.size() - 1, true)
 		else:
 			_start_attack(_charge_step)
@@ -383,7 +383,7 @@ func _charge(delta: float) -> void:
 		sprite.pause()
 		sprite.frame = 3
 		var direction := _facing_vector()
-		var full := _charge_timer >= charge_time
+		var full := _charge_timer >= charge_time and stamina > 0.0
 		_slash.animation = "heavy_" + facing
 		_slash.frame = 1 + int(_charge_timer * (20.0 if full else 11.0)) % 4
 		_slash.scale = Vector2.ONE * (1.35 if full else 1.0)
@@ -403,7 +403,7 @@ func _spend(amount: float) -> void:
 
 func _update_stamina(delta: float) -> void:
 	_regen_timer = maxf(_regen_timer - delta, 0.0)
-	if _regen_timer <= 0.0 and state != State.CHARGING:
+	if _regen_timer <= 0.0 and not (state == State.CHARGING and _charge_timer >= tap_time):
 		stamina = minf(stamina + stamina_regen * delta, max_stamina)
 	if stamina >= 25.0:
 		_exhausted = false
@@ -415,7 +415,7 @@ func _update_tint() -> void:
 	var tint := Color.WHITE
 	if state == State.HURT:
 		tint = Color(2.0, 0.6, 0.6)
-	elif state == State.CHARGING and _charge_timer >= charge_time:
+	elif state == State.CHARGING and _charge_timer >= charge_time and stamina > 0.0:
 		tint = Color.WHITE.lerp(Color(1.8, 1.9, 2.3), 0.5 + 0.5 * sin(_charge_timer * 22.0))
 	elif _grace > 0.0 and int(_grace * 14.0) % 2 == 0:
 		tint = Color(1.0, 1.0, 1.0, 0.45)
@@ -569,7 +569,7 @@ func _end_action() -> void:
 		_cooldown_timer = roll_cooldown
 	elif not _charged and _combo_step < COMBO.size() - 1:
 		# Нажатие уже запомнено, но кадр "chain" не успел обработаться.
-		if _combo_queued and stamina > 0.0:
+		if _combo_queued:
 			_continue_combo()
 			return
 		_combo_timer = combo_window
