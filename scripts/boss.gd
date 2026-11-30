@@ -130,6 +130,10 @@ func reset() -> void:
 	phase = 0
 	z_index = 0
 	_flash = 0.0
+	_pause = 1.0
+	_chain = 0
+	_last_attack = ""
+	_view = "down"
 	_sprite.texture = SHEETS[0]
 	_sprite.position = SPRITE_HOME
 	_sprite.modulate = Color.WHITE

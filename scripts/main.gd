@@ -6,12 +6,11 @@ const Boss := preload("res://scripts/boss.gd")
 const Hud := preload("res://scripts/hud.gd")
 const Finisher := preload("res://scripts/finisher.gd")
 const SwordItem := preload("res://scripts/sword_item.gd")
+const Skull := preload("res://scripts/skull.gd")
 
 ## Где появляется босс (центр каменного круга). Можно вместо этого
 ## добавить в main.tscn узел Marker2D с именем BossSpawn.
-const BOSS_SPOT := Vector2(765.0, 400.0)
-## На каком расстоянии от этого места начинается бой.
-const BOSS_TRIGGER := 230.0
+const BOSS_SPOT := Vector2(776.0, 382.0)
 ## С какого расстояния можно начать добивание.
 const FINISHER_DISTANCE := 125.0
 
@@ -26,6 +25,7 @@ var _boss: Boss
 var _blood: Blood
 var _hud: Hud
 var _sword: SwordItem
+var _skull: Skull
 var _ground := PackedVector2Array()
 var _finishing := false
 
@@ -52,6 +52,15 @@ func _ready() -> void:
 	_hud.player = player
 	_hud.boss = _boss
 	add_child(_hud)
+	# Череп призыва стоит там, откуда вылезает босс.
+	_skull = Skull.new()
+	_skull.name = "SummonSkull"
+	_skull.player = player
+	world.add_child(_skull)
+	_skull.global_position = spot
+	_skull.summoned.connect(_on_skull_summoned)
+	_skull.too_far.connect(func() -> void: _hud.show_message("Подойдите ближе к черепу", 1.5))
+
 	# Экран возрождения должен быть поверх полосок и эффектов.
 	ui.layer = 3
 
@@ -61,15 +70,17 @@ func _ready() -> void:
 	player.fell_down.connect(ui.show_death_screen.bind("Вы сорвались в пропасть"))
 	player.died.connect(ui.show_death_screen.bind("Вы погибли"))
 	ui.respawn_requested.connect(_on_respawn_requested)
-	_hud.show_message("Пройдите к каменному кругу", 4.0)
+	_hud.show_message("Коснитесь черепа в каменном круге, чтобы призвать мутанта", 5.0)
 
 
 func _process(_delta: float) -> void:
 	_hud.prompt = ""
-	if _boss.state == Boss.State.HIDDEN and player.is_targetable() \
-			and player.global_position.distance_to(_boss.home) < BOSS_TRIGGER:
-		_boss.appear()
-		_hud.show_message("Что-то поднимается из-под земли...", 2.5)
+	if _skull.can_press() and player.is_targetable():
+		var distance := _skull.distance_to_player()
+		if distance < Skull.KEY_DISTANCE:
+			_hud.prompt = "E или щелчок по черепу — призвать мутанта"
+		elif distance < Skull.CLICK_DISTANCE:
+			_hud.prompt = "Щёлкните по черепу, чтобы призвать мутанта"
 
 	if _boss.is_downed() and not _finishing and player.is_targetable():
 		if player.global_position.distance_to(_boss.global_position) < FINISHER_DISTANCE:
@@ -85,6 +96,15 @@ func _process(_delta: float) -> void:
 		_sword = null
 		player.give_sword()
 		_hud.show_message("Получен лунный меч! Держите удар, чтобы выпустить волну", 5.0)
+
+
+func _on_skull_summoned() -> void:
+	# Второго босса призвать нельзя: только когда его нет или он убит.
+	if not _boss.state in [Boss.State.HIDDEN, Boss.State.DEAD]:
+		return
+	_boss.reset()
+	_boss.appear()
+	_hud.show_message("Что-то поднимается из-под земли...", 2.5)
 
 
 func _start_finisher() -> void:
@@ -104,7 +124,9 @@ func _on_finisher_finished(_multiplier: int) -> void:
 
 func _on_boss_died() -> void:
 	_hud.show_message("Мутант убит!", 3.0)
-	if player.has_sword:
+	_skull.return_after(2.5)
+	# Меч выпадает один раз: не нужен, если он уже у персонажа или лежит на земле.
+	if player.has_sword or is_instance_valid(_sword):
 		return
 	_sword = SwordItem.new()
 	world.add_child(_sword)
@@ -121,6 +143,7 @@ func _on_boss_died() -> void:
 func _on_respawn_requested() -> void:
 	if not _boss.state in [Boss.State.DYING, Boss.State.DEAD]:
 		_boss.reset()
+		_skull.return_after(0.0)
 	player.respawn(spawn_point.global_position)
 
 
