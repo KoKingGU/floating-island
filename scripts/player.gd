@@ -442,7 +442,7 @@ func take_damage(amount: float, from: Vector2) -> bool:
 	_grace = hurt_grace
 	velocity = away * 190.0 * Vector2(1.0, vertical_factor)
 	sprite.speed_scale = 1.0
-	sprite.play("idle_" + facing)
+	sprite.play("hurt_" + facing)
 	return true
 
 
@@ -466,17 +466,16 @@ func _start_death(away: Vector2) -> void:
 	state = State.DYING
 	velocity = Vector2.ZERO
 	shadow.visible = false
-	sprite.modulate = Color(1.0, 0.75, 0.75)
-	sprite.play("idle_down")
-	sprite.pause()
+	sprite.modulate = Color.WHITE
+	sprite.speed_scale = 1.0
+	sprite.play("death_" + facing)
 	blood.burst(global_position, away, 40, 30.0, false)
-	blood.pool(global_position, 26.0, false)
-	var side := 1.0 if away.x >= 0.0 else -1.0
 	_death_tween = create_tween()
-	_death_tween.tween_property(sprite, "rotation", side * PI / 2.0, 0.45) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_death_tween.parallel().tween_property(sprite, "position", Vector2(side * 18.0, -10.0), 0.45)
-	_death_tween.tween_interval(0.8)
+	_death_tween.tween_interval(0.35)
+	_death_tween.tween_callback(blood.burst.bind(global_position, away, 24, 14.0, false))
+	_death_tween.tween_interval(0.35)
+	_death_tween.tween_callback(blood.pool.bind(global_position, 30.0, false))
+	_death_tween.tween_interval(1.6)
 	_death_tween.tween_callback(_finish_death)
 
 
