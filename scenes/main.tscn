@@ -1,0 +1,2787 @@
+[gd_scene format=3 uid="uid://2who4y13iwes"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="p_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="p_ui"]
+[ext_resource type="Script" uid="uid://dbq6elqb7tx0o" path="res://scripts/debug_draw.gd" id="s_dbg"]
+[ext_resource type="Script" uid="uid://d0xsi3kpl3rej" path="res://scripts/main.gd" id="s_main"]
+[ext_resource type="Texture2D" uid="uid://c84lnexagmldc" path="res://assets/occluders/BushByPillarL.png" id="t_BushByPillarL"]
+[ext_resource type="Texture2D" uid="uid://c1feac7ihr2su" path="res://assets/occluders/BushByPillarR.png" id="t_BushByPillarR"]
+[ext_resource type="Texture2D" uid="uid://b6klr1jidqjbv" path="res://assets/occluders/BushByWall.png" id="t_BushByWall"]
+[ext_resource type="Texture2D" uid="uid://b1novr0kli20a" path="res://assets/occluders/BushEastEdge.png" id="t_BushEastEdge"]
+[ext_resource type="Texture2D" uid="uid://ck3sa10nq5lkn" path="res://assets/occluders/BushEastMid.png" id="t_BushEastMid"]
+[ext_resource type="Texture2D" uid="uid://dmqf2ihycnxf6" path="res://assets/occluders/BushEastWall.png" id="t_BushEastWall"]
+[ext_resource type="Texture2D" uid="uid://beio3qrtwaqeu" path="res://assets/occluders/BushMidWest.png" id="t_BushMidWest"]
+[ext_resource type="Texture2D" uid="uid://cbyxghmqo2k2e" path="res://assets/occluders/BushSmallEast.png" id="t_BushSmallEast"]
+[ext_resource type="Texture2D" uid="uid://bibf0g7qy3xfl" path="res://assets/occluders/BushSouthEast.png" id="t_BushSouthEast"]
+[ext_resource type="Texture2D" uid="uid://d5jyed3wv7jm" path="res://assets/occluders/BushTopLeft.png" id="t_BushTopLeft"]
+[ext_resource type="Texture2D" uid="uid://la7wlux6l7bn" path="res://assets/occluders/BushTopMid.png" id="t_BushTopMid"]
+[ext_resource type="Texture2D" uid="uid://b5mixj35jgvfr" path="res://assets/occluders/BushTopTree.png" id="t_BushTopTree"]
+[ext_resource type="Texture2D" uid="uid://d06tq1ovlii6o" path="res://assets/occluders/BushWest.png" id="t_BushWest"]
+[ext_resource type="Texture2D" uid="uid://ceyi1b16pdxal" path="res://assets/occluders/BushWestRocks.png" id="t_BushWestRocks"]
+[ext_resource type="Texture2D" uid="uid://cckh61urquw1r" path="res://assets/map.png" id="t_map"]
+[ext_resource type="Texture2D" uid="uid://bvurw2handgxb" path="res://assets/occluders/PillarLeft.png" id="t_PillarLeft"]
+[ext_resource type="Texture2D" uid="uid://cmmmano4p11ic" path="res://assets/occluders/PillarRight.png" id="t_PillarRight"]
+[ext_resource type="Texture2D" uid="uid://dxjy42tyusy73" path="res://assets/occluders/RockBack.png" id="t_RockBack"]
+[ext_resource type="Texture2D" uid="uid://d3nbg4dv5cscc" path="res://assets/occluders/RockBig.png" id="t_RockBig"]
+[ext_resource type="Texture2D" uid="uid://bay2jwl8lb4bv" path="res://assets/occluders/RockBigSmall.png" id="t_RockBigSmall"]
+[ext_resource type="Texture2D" uid="uid://c05tkk3um7m6u" path="res://assets/occluders/RockByPillar.png" id="t_RockByPillar"]
+[ext_resource type="Texture2D" uid="uid://viio2og3jtqx" path="res://assets/occluders/RockCornerLeft.png" id="t_RockCornerLeft"]
+[ext_resource type="Texture2D" uid="uid://bvs44vspfkmyx" path="res://assets/occluders/RockEdgeA.png" id="t_RockEdgeA"]
+[ext_resource type="Texture2D" uid="uid://cuupsylgf8mc5" path="res://assets/occluders/RockEdgeColumn.png" id="t_RockEdgeColumn"]
+[ext_resource type="Texture2D" uid="uid://3rwgnsetat6o" path="res://assets/occluders/RockFlat.png" id="t_RockFlat"]
+[ext_resource type="Texture2D" uid="uid://bofuixh3i81xr" path="res://assets/occluders/RockMidRight.png" id="t_RockMidRight"]
+[ext_resource type="Texture2D" uid="uid://hmo7wphep4oo" path="res://assets/occluders/RockNorthA.png" id="t_RockNorthA"]
+[ext_resource type="Texture2D" uid="uid://bwth2r0sqbops" path="res://assets/occluders/RockNorthB.png" id="t_RockNorthB"]
+[ext_resource type="Texture2D" uid="uid://41tc2320egbf" path="res://assets/occluders/RockRight.png" id="t_RockRight"]
+[ext_resource type="Texture2D" uid="uid://ho5egww1fb41" path="res://assets/occluders/RockSmallBottom.png" id="t_RockSmallBottom"]
+[ext_resource type="Texture2D" uid="uid://6yx16ikho3gx" path="res://assets/occluders/RockStack.png" id="t_RockStack"]
+[ext_resource type="Texture2D" uid="uid://bbxw4yarps8f2" path="res://assets/occluders/RockUnderTower.png" id="t_RockUnderTower"]
+[ext_resource type="Texture2D" uid="uid://djj1ba2jypbnn" path="res://assets/occluders/RockWestLower.png" id="t_RockWestLower"]
+[ext_resource type="Texture2D" uid="uid://d027ld2u7nipr" path="res://assets/occluders/RockWestUpper.png" id="t_RockWestUpper"]
+[ext_resource type="Texture2D" uid="uid://ca0ussey0ahcq" path="res://assets/occluders/Tower.png" id="t_Tower"]
+[ext_resource type="Texture2D" uid="uid://b50ig3binhslw" path="res://assets/occluders/WallLeft.png" id="t_WallLeft"]
+[ext_resource type="Texture2D" uid="uid://bmubpo4p22dff" path="res://assets/occluders/WallRight.png" id="t_WallRight"]
+
+[node name="Main" type="Node2D" unique_id=1712188635]
+script = ExtResource("s_main")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2136215177]
+z_index = -10
+texture = ExtResource("t_map")
+centered = false
+
+[node name="WalkArea" type="Polygon2D" parent="." unique_id=1572450607]
+z_index = -4
+texture = ExtResource("t_map")
+polygon = PackedVector2Array(20, 462, 32, 448, 68, 430, 105, 400, 125, 370, 227, 346, 179, 314, 192, 299, 184, 287, 164, 275, 152, 262, 186, 245, 223, 233, 193, 221, 222, 200, 265, 180, 306, 168, 330, 140, 365, 112, 405, 92, 459, 119, 504, 101, 551, 90, 560, 64, 590, 45, 640, 48, 713, 78, 745, 80, 795, 86, 826, 69, 859, 79, 837, 94, 868, 105, 902, 93, 948, 110, 969, 119, 938, 133, 975, 146, 1000, 152, 1024, 158, 1080, 160, 1160, 185, 1250, 210, 1320, 238, 1395, 255, 1450, 262, 1490, 300, 1535, 345, 1605, 361, 1652, 379, 1658, 386, 1618, 410, 1626, 420, 1672, 433, 1670, 492, 1659, 504, 1671, 523, 1624, 555, 1597.1458, 549.47614, 1579, 557, 1548, 571, 1508, 566, 1491, 571, 1523, 594, 1452, 617, 1522, 595, 1509, 633, 1479, 646, 1478, 646, 1540, 682, 1490, 705, 1458, 732, 1419, 732, 1436, 757, 1395, 783, 1335, 782, 1344, 795, 1305, 816, 1277, 816, 1234, 838, 1256, 861, 1225, 882, 1197, 895, 1151, 884, 1109, 889, 1133, 910, 1076, 933, 999, 927, 978, 938, 707, 943, 732, 926, 691, 917, 669, 923, 650, 915, 577.7408, 884.7943, 587, 878, 533, 863, 502, 868, 462, 850, 415, 846, 384, 828, 364, 813, 377, 804, 318, 776, 287, 768, 241, 736, 252, 722, 305, 712, 333, 700, 312, 682, 338, 670, 282, 660, 263, 664, 240, 650, 267, 633, 207, 629, 183, 614, 202, 598, 170, 592, 141, 591, 119, 577, 92, 553, 110, 544, 62, 532, 22, 508, 8, 485)
+
+[node name="Obstacles" type="StaticBody2D" parent="." unique_id=488110355]
+
+[node name="PillarLeft" type="CollisionPolygon2D" parent="Obstacles" unique_id=328072075]
+polygon = PackedVector2Array(664, 769, 679, 750, 709, 724, 740, 751, 752, 761, 754, 771, 755, 795, 714, 815, 664, 790)
+
+[node name="PillarRight" type="CollisionPolygon2D" parent="Obstacles" unique_id=2076419350]
+polygon = PackedVector2Array(976, 762, 986, 756, 1020, 732, 1052, 755, 1063, 762, 1063, 788, 1024, 814, 976, 792)
+
+[node name="RockByPillar" type="CollisionPolygon2D" parent="Obstacles" unique_id=1830586970]
+polygon = PackedVector2Array(1086, 773, 1102, 771, 1176, 806, 1177, 815, 1156, 829, 1141, 828, 1117, 839, 1050, 813, 1055, 802)
+
+[node name="RockSmallBottom" type="CollisionPolygon2D" parent="Obstacles" unique_id=1532159512]
+visible = false
+polygon = PackedVector2Array(1047, 844, 1075, 830, 1101, 841, 1085, 852, 1085, 859, 1071, 874, 1046, 861)
+
+[node name="RockMidRight" type="CollisionPolygon2D" parent="Obstacles" unique_id=1716591651]
+visible = false
+polygon = PackedVector2Array(1197, 534, 1240, 523, 1286, 537, 1286, 556, 1246, 573, 1191, 547)
+
+[node name="RockRight" type="CollisionPolygon2D" parent="Obstacles" unique_id=573353352]
+visible = false
+polygon = PackedVector2Array(1330, 638, 1373, 624, 1420, 636, 1423, 659, 1376, 677, 1346, 669, 1325, 657)
+
+[node name="RockCornerLeft" type="CollisionPolygon2D" parent="Obstacles" unique_id=392538733]
+visible = false
+polygon = PackedVector2Array(324, 587, 365, 570, 406, 585, 416, 612, 396, 624, 360, 611, 320, 597)
+
+[node name="RockStack" type="CollisionPolygon2D" parent="Obstacles" unique_id=525088911]
+visible = false
+polygon = PackedVector2Array(394, 738, 444, 715, 492, 725, 499, 749, 466, 764, 448, 798, 426, 790, 391, 763)
+
+[node name="RockFlat" type="CollisionPolygon2D" parent="Obstacles" unique_id=119537507]
+visible = false
+polygon = PackedVector2Array(495, 722, 520, 705, 575, 704, 620, 723, 625, 750, 577, 767, 544, 768, 501, 746)
+
+[node name="RockBig" type="CollisionPolygon2D" parent="Obstacles" unique_id=1901202933]
+visible = false
+polygon = PackedVector2Array(320, 159, 350, 135, 440, 135, 468, 168, 444, 194, 409, 215, 344, 201, 315, 185)
+
+[node name="RockBigSmall" type="CollisionPolygon2D" parent="Obstacles" unique_id=102509137]
+visible = false
+polygon = PackedVector2Array(463, 189, 506, 170, 552, 185, 558, 204, 537, 219, 519, 224, 480, 212, 463, 201)
+
+[node name="RockBack" type="CollisionPolygon2D" parent="Obstacles" unique_id=2089393349]
+visible = false
+polygon = PackedVector2Array(570, 48, 620, 40, 704, 72, 710, 91, 686, 104, 672, 110, 555, 76, 565, 50)
+
+[node name="RockEdgeA" type="CollisionPolygon2D" parent="Obstacles" unique_id=1124029431]
+visible = false
+polygon = PackedVector2Array(204, 283, 225, 272, 248, 265, 291, 278, 294, 293, 273, 309, 240, 312, 204, 294)
+
+[node name="RockWestUpper" type="CollisionPolygon2D" parent="Obstacles" unique_id=1774789311]
+visible = false
+polygon = PackedVector2Array(86, 443, 125, 426, 169, 438, 176, 471, 131, 490, 107, 483)
+
+[node name="RockWestLower" type="CollisionPolygon2D" parent="Obstacles" unique_id=1026841898]
+visible = false
+polygon = PackedVector2Array(22, 468, 60, 452, 104, 468, 107, 492, 71, 517, 17, 501)
+
+[node name="RockNorthA" type="CollisionPolygon2D" parent="Obstacles" unique_id=246929457]
+visible = false
+polygon = PackedVector2Array(796, 70, 836, 65, 836, 94, 815, 93, 797, 85)
+
+[node name="RockNorthB" type="CollisionPolygon2D" parent="Obstacles" unique_id=1067955129]
+visible = false
+polygon = PackedVector2Array(869, 103, 910, 87, 949, 109, 913, 124)
+
+[node name="RockUnderTower" type="CollisionPolygon2D" parent="Obstacles" unique_id=406393715]
+visible = false
+polygon = PackedVector2Array(1362, 391, 1408, 374, 1458, 392, 1459, 399, 1464, 412, 1458, 416, 1468, 424, 1475, 425, 1476, 429, 1475, 441, 1457, 441, 1430, 428, 1388, 422, 1361, 405)
+
+[node name="WallLeft" type="CollisionPolygon2D" parent="Obstacles" unique_id=1471633829]
+visible = false
+polygon = PackedVector2Array(1026, 134, 1076, 155, 1156, 178, 1246, 200, 1316, 226, 1394, 250, 1393, 279, 1314, 255, 1245, 232, 1220, 229, 1154, 208, 1076, 184, 1068, 187, 1017, 165, 1023, 153)
+
+[node name="Tower" type="CollisionPolygon2D" parent="Obstacles" unique_id=1354623292]
+visible = false
+polygon = PackedVector2Array(1384, 282, 1440, 263, 1485, 281, 1486, 295, 1463, 305, 1464, 323, 1440, 329, 1418, 326, 1400, 316, 1383, 303)
+
+[node name="WallRight" type="CollisionPolygon2D" parent="Obstacles" unique_id=575362323]
+visible = false
+polygon = PackedVector2Array(1462, 276, 1486, 285, 1532, 325, 1561, 345, 1596, 380, 1623, 432, 1623, 469, 1598, 468, 1570, 419, 1533, 372, 1487, 333, 1463, 317)
+
+[node name="BottomBorder" type="CollisionPolygon2D" parent="Obstacles" unique_id=1980433205]
+visible = false
+polygon = PackedVector2Array(660, 928, 1090, 928, 1090, 970, 660, 970)
+
+[node name="World" type="Node2D" parent="." unique_id=181315582]
+y_sort_enabled = true
+
+[node name="PillarLeft" type="Node2D" parent="World" unique_id=1643902433]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/PillarLeft" unique_id=1782995670]
+position = Vector2(664, 788)
+texture = ExtResource("t_PillarLeft")
+centered = false
+offset = Vector2(0, -203)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 232)
+
+[node name="Slice1" type="Sprite2D" parent="World/PillarLeft" unique_id=1537774430]
+position = Vector2(712, 790)
+texture = ExtResource("t_PillarLeft")
+centered = false
+offset = Vector2(0, -205)
+region_enabled = true
+region_rect = Rect2(48, 0, 24, 232)
+
+[node name="Slice2" type="Sprite2D" parent="World/PillarLeft" unique_id=431842500]
+position = Vector2(736, 788)
+texture = ExtResource("t_PillarLeft")
+centered = false
+offset = Vector2(0, -203)
+region_enabled = true
+region_rect = Rect2(72, 0, 19, 232)
+
+[node name="PillarRight" type="Node2D" parent="World" unique_id=1267312291]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/PillarRight" unique_id=230054028]
+position = Vector2(975, 782)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -197)
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 220)
+
+[node name="Slice1" type="Sprite2D" parent="World/PillarRight" unique_id=1582956167]
+position = Vector2(1019, 784)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -199)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 220)
+
+[node name="Slice2" type="Sprite2D" parent="World/PillarRight" unique_id=752502296]
+position = Vector2(1023, 786)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -201)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 220)
+
+[node name="Slice3" type="Sprite2D" parent="World/PillarRight" unique_id=16123175]
+position = Vector2(1027, 784)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -199)
+region_enabled = true
+region_rect = Rect2(52, 0, 20, 220)
+
+[node name="Slice4" type="Sprite2D" parent="World/PillarRight" unique_id=257820412]
+position = Vector2(1047, 782)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -197)
+region_enabled = true
+region_rect = Rect2(72, 0, 16, 220)
+
+[node name="Slice5" type="Sprite2D" parent="World/PillarRight" unique_id=648685937]
+position = Vector2(1063, 778)
+texture = ExtResource("t_PillarRight")
+centered = false
+offset = Vector2(0, -193)
+region_enabled = true
+region_rect = Rect2(88, 0, 3, 220)
+
+[node name="RockByPillar" type="Node2D" parent="World" unique_id=2137559009]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockByPillar" unique_id=1177653524]
+position = Vector2(1066, 788)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -31)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 74)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockByPillar" unique_id=831091286]
+position = Vector2(1070, 790)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(4, 0, 32, 74)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockByPillar" unique_id=1686632380]
+position = Vector2(1102, 792)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -35)
+region_enabled = true
+region_rect = Rect2(36, 0, 4, 74)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockByPillar" unique_id=238600328]
+position = Vector2(1106, 794)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -37)
+region_enabled = true
+region_rect = Rect2(40, 0, 8, 74)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockByPillar" unique_id=1839582018]
+position = Vector2(1114, 796)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 74)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockByPillar" unique_id=1058058462]
+position = Vector2(1118, 798)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(52, 0, 8, 74)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockByPillar" unique_id=1005660200]
+position = Vector2(1126, 800)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(60, 0, 4, 74)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockByPillar" unique_id=250154087]
+position = Vector2(1130, 802)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -45)
+region_enabled = true
+region_rect = Rect2(64, 0, 8, 74)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockByPillar" unique_id=2100893272]
+position = Vector2(1138, 804)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(72, 0, 8, 74)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockByPillar" unique_id=641003548]
+position = Vector2(1146, 806)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 74)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockByPillar" unique_id=952442686]
+position = Vector2(1150, 808)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 74)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockByPillar" unique_id=1369170210]
+position = Vector2(1154, 810)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 74)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockByPillar" unique_id=1878429953]
+position = Vector2(1158, 808)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(92, 0, 12, 74)
+
+[node name="Slice13" type="Sprite2D" parent="World/RockByPillar" unique_id=811624538]
+position = Vector2(1170, 806)
+texture = ExtResource("t_RockByPillar")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(104, 0, 6, 74)
+
+[node name="RockSmallBottom" type="Node2D" parent="World" unique_id=1737648901]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1625045197]
+position = Vector2(1045, 846)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 61)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1087225862]
+position = Vector2(1049, 852)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(4, 0, 16, 61)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1981199316]
+position = Vector2(1065, 854)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(20, 0, 4, 61)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1755944060]
+position = Vector2(1069, 852)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(24, 0, 4, 61)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockSmallBottom" unique_id=964739282]
+position = Vector2(1073, 850)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -37)
+region_enabled = true
+region_rect = Rect2(28, 0, 4, 61)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockSmallBottom" unique_id=2036338329]
+position = Vector2(1077, 848)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -35)
+region_enabled = true
+region_rect = Rect2(32, 0, 8, 61)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1618249499]
+position = Vector2(1085, 844)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -31)
+region_enabled = true
+region_rect = Rect2(40, 0, 4, 61)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockSmallBottom" unique_id=272417955]
+position = Vector2(1089, 842)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -29)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 61)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockSmallBottom" unique_id=1592460826]
+position = Vector2(1093, 840)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -27)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 61)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockSmallBottom" unique_id=442312570]
+position = Vector2(1097, 838)
+texture = ExtResource("t_RockSmallBottom")
+centered = false
+offset = Vector2(0, -25)
+region_enabled = true
+region_rect = Rect2(52, 0, 4, 61)
+
+[node name="RockMidRight" type="Node2D" parent="World" unique_id=562193891]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockMidRight" unique_id=7453661]
+position = Vector2(1200, 536)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 74)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockMidRight" unique_id=1119202710]
+position = Vector2(1204, 540)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(4, 0, 12, 74)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockMidRight" unique_id=352400483]
+position = Vector2(1216, 542)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(16, 0, 20, 74)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockMidRight" unique_id=1137383188]
+position = Vector2(1236, 544)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(36, 0, 8, 74)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockMidRight" unique_id=117538290]
+position = Vector2(1244, 546)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 74)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockMidRight" unique_id=498254105]
+position = Vector2(1248, 548)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 74)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockMidRight" unique_id=527178814]
+position = Vector2(1264, 550)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(64, 0, 8, 74)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockMidRight" unique_id=1920786693]
+position = Vector2(1272, 548)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 74)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockMidRight" unique_id=813193341]
+position = Vector2(1276, 544)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 74)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockMidRight" unique_id=834793451]
+position = Vector2(1280, 540)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 74)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockMidRight" unique_id=1345810724]
+position = Vector2(1284, 536)
+texture = ExtResource("t_RockMidRight")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 74)
+
+[node name="RockRight" type="Node2D" parent="World" unique_id=2126553266]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockRight" unique_id=954322282]
+position = Vector2(1325, 652)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 73)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockRight" unique_id=1974878147]
+position = Vector2(1353, 650)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(28, 0, 12, 73)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockRight" unique_id=28294514]
+position = Vector2(1365, 648)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 73)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockRight" unique_id=49545986]
+position = Vector2(1377, 650)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(52, 0, 20, 73)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockRight" unique_id=913460633]
+position = Vector2(1397, 648)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 73)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockRight" unique_id=958077988]
+position = Vector2(1401, 646)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 73)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockRight" unique_id=1435312564]
+position = Vector2(1405, 644)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 73)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockRight" unique_id=1240122541]
+position = Vector2(1409, 642)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 73)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockRight" unique_id=1725091208]
+position = Vector2(1413, 640)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 73)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockRight" unique_id=1538008683]
+position = Vector2(1417, 638)
+texture = ExtResource("t_RockRight")
+centered = false
+offset = Vector2(0, -34)
+region_enabled = true
+region_rect = Rect2(92, 0, 6, 73)
+
+[node name="RockCornerLeft" type="Node2D" parent="World" unique_id=2093749868]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1073310484]
+position = Vector2(322, 594)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 79)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1567489195]
+position = Vector2(334, 592)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -45)
+region_enabled = true
+region_rect = Rect2(12, 0, 32, 79)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1911629949]
+position = Vector2(366, 594)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 79)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockCornerLeft" unique_id=225773458]
+position = Vector2(370, 596)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(48, 0, 8, 79)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockCornerLeft" unique_id=617664507]
+position = Vector2(378, 598)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(56, 0, 4, 79)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1517194927]
+position = Vector2(382, 600)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(60, 0, 8, 79)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockCornerLeft" unique_id=2031477191]
+position = Vector2(390, 602)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(68, 0, 4, 79)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockCornerLeft" unique_id=164354970]
+position = Vector2(394, 604)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 79)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockCornerLeft" unique_id=105122903]
+position = Vector2(398, 602)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 79)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1893990422]
+position = Vector2(402, 600)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 79)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockCornerLeft" unique_id=303559395]
+position = Vector2(406, 602)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 79)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockCornerLeft" unique_id=1757839994]
+position = Vector2(410, 604)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 79)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockCornerLeft" unique_id=177138048]
+position = Vector2(414, 606)
+texture = ExtResource("t_RockCornerLeft")
+centered = false
+offset = Vector2(0, -59)
+region_enabled = true
+region_rect = Rect2(92, 0, 3, 79)
+
+[node name="RockStack" type="Node2D" parent="World" unique_id=1465613330]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockStack" unique_id=634153252]
+position = Vector2(390, 752)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -88)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 132)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockStack" unique_id=2065522481]
+position = Vector2(394, 756)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(4, 0, 4, 132)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockStack" unique_id=848670420]
+position = Vector2(398, 754)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -90)
+region_enabled = true
+region_rect = Rect2(8, 0, 12, 132)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockStack" unique_id=1623819667]
+position = Vector2(410, 752)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -88)
+region_enabled = true
+region_rect = Rect2(20, 0, 20, 132)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockStack" unique_id=63801465]
+position = Vector2(430, 754)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -90)
+region_enabled = true
+region_rect = Rect2(40, 0, 8, 132)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockStack" unique_id=859068343]
+position = Vector2(438, 756)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 132)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockStack" unique_id=1595178602]
+position = Vector2(442, 758)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(52, 0, 4, 132)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockStack" unique_id=59100848]
+position = Vector2(446, 760)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(56, 0, 8, 132)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockStack" unique_id=315414444]
+position = Vector2(454, 756)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(64, 0, 4, 132)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockStack" unique_id=783606359]
+position = Vector2(458, 752)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -88)
+region_enabled = true
+region_rect = Rect2(68, 0, 4, 132)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockStack" unique_id=217685034]
+position = Vector2(462, 748)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -84)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 132)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockStack" unique_id=610998565]
+position = Vector2(466, 746)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -82)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 132)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockStack" unique_id=1312352703]
+position = Vector2(470, 744)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 132)
+
+[node name="Slice13" type="Sprite2D" parent="World/RockStack" unique_id=2117404571]
+position = Vector2(486, 742)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -78)
+region_enabled = true
+region_rect = Rect2(96, 0, 4, 132)
+
+[node name="Slice14" type="Sprite2D" parent="World/RockStack" unique_id=1777734438]
+position = Vector2(490, 750)
+texture = ExtResource("t_RockStack")
+centered = false
+offset = Vector2(0, -86)
+region_enabled = true
+region_rect = Rect2(100, 0, 7, 132)
+
+[node name="RockFlat" type="Node2D" parent="World" unique_id=763352592]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockFlat" unique_id=87383697]
+position = Vector2(492, 722)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 85)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockFlat" unique_id=1780469684]
+position = Vector2(496, 726)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(4, 0, 4, 85)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockFlat" unique_id=1943868481]
+position = Vector2(500, 728)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(8, 0, 16, 85)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockFlat" unique_id=550462104]
+position = Vector2(516, 726)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(24, 0, 4, 85)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockFlat" unique_id=501263017]
+position = Vector2(520, 728)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(28, 0, 8, 85)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockFlat" unique_id=1873942387]
+position = Vector2(528, 730)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(36, 0, 8, 85)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockFlat" unique_id=1336501438]
+position = Vector2(536, 732)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 85)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockFlat" unique_id=1788210128]
+position = Vector2(540, 734)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(48, 0, 36, 85)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockFlat" unique_id=437416956]
+position = Vector2(576, 732)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(84, 0, 16, 85)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockFlat" unique_id=2066814004]
+position = Vector2(592, 730)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(100, 0, 16, 85)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockFlat" unique_id=518022692]
+position = Vector2(608, 728)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(116, 0, 4, 85)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockFlat" unique_id=152305049]
+position = Vector2(612, 726)
+texture = ExtResource("t_RockFlat")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(120, 0, 8, 85)
+
+[node name="RockBig" type="Node2D" parent="World" unique_id=1517574587]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockBig" unique_id=1951484318]
+position = Vector2(316, 162)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 133)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockBig" unique_id=2107449721]
+position = Vector2(348, 160)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(32, 0, 4, 133)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockBig" unique_id=2090837719]
+position = Vector2(352, 162)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(36, 0, 12, 133)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockBig" unique_id=1001713253]
+position = Vector2(364, 164)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(48, 0, 12, 133)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockBig" unique_id=32363820]
+position = Vector2(376, 166)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -98)
+region_enabled = true
+region_rect = Rect2(60, 0, 24, 133)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockBig" unique_id=271524611]
+position = Vector2(400, 164)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(84, 0, 32, 133)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockBig" unique_id=2058089262]
+position = Vector2(432, 162)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(116, 0, 4, 133)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockBig" unique_id=2033779449]
+position = Vector2(436, 160)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(120, 0, 8, 133)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockBig" unique_id=1490863330]
+position = Vector2(444, 162)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(128, 0, 8, 133)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockBig" unique_id=1759105976]
+position = Vector2(452, 164)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(136, 0, 4, 133)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockBig" unique_id=297043665]
+position = Vector2(456, 166)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -98)
+region_enabled = true
+region_rect = Rect2(140, 0, 8, 133)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockBig" unique_id=1527801563]
+position = Vector2(464, 168)
+texture = ExtResource("t_RockBig")
+centered = false
+offset = Vector2(0, -100)
+region_enabled = true
+region_rect = Rect2(148, 0, 8, 133)
+
+[node name="RockBigSmall" type="Node2D" parent="World" unique_id=474276576]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockBigSmall" unique_id=1951307645]
+position = Vector2(461, 194)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 66)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockBigSmall" unique_id=984888803]
+position = Vector2(493, 192)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -37)
+region_enabled = true
+region_rect = Rect2(32, 0, 4, 66)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockBigSmall" unique_id=565919877]
+position = Vector2(497, 194)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(36, 0, 8, 66)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockBigSmall" unique_id=170840213]
+position = Vector2(505, 196)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(44, 0, 8, 66)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockBigSmall" unique_id=1989160292]
+position = Vector2(513, 198)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(52, 0, 8, 66)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockBigSmall" unique_id=2054515755]
+position = Vector2(521, 196)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(60, 0, 20, 66)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockBigSmall" unique_id=772629519]
+position = Vector2(541, 190)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -35)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 66)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockBigSmall" unique_id=794614136]
+position = Vector2(545, 182)
+texture = ExtResource("t_RockBigSmall")
+centered = false
+offset = Vector2(0, -27)
+region_enabled = true
+region_rect = Rect2(84, 0, 5, 66)
+
+[node name="RockBack" type="Node2D" parent="World" unique_id=1979290339]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockBack" unique_id=543376547]
+position = Vector2(566, 48)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -35)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 71)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockBack" unique_id=718130703]
+position = Vector2(570, 50)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -37)
+region_enabled = true
+region_rect = Rect2(4, 0, 12, 71)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockBack" unique_id=288098332]
+position = Vector2(582, 52)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(16, 0, 12, 71)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockBack" unique_id=1081059319]
+position = Vector2(594, 54)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(28, 0, 28, 71)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockBack" unique_id=1428359100]
+position = Vector2(622, 56)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(56, 0, 8, 71)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockBack" unique_id=44663592]
+position = Vector2(630, 58)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -45)
+region_enabled = true
+region_rect = Rect2(64, 0, 4, 71)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockBack" unique_id=533050356]
+position = Vector2(634, 60)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(68, 0, 8, 71)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockBack" unique_id=1607846808]
+position = Vector2(642, 62)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 71)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockBack" unique_id=1394860651]
+position = Vector2(646, 64)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(80, 0, 8, 71)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockBack" unique_id=2032795598]
+position = Vector2(654, 66)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 71)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockBack" unique_id=1106886047]
+position = Vector2(658, 68)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(92, 0, 8, 71)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockBack" unique_id=1824849979]
+position = Vector2(666, 70)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(100, 0, 8, 71)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockBack" unique_id=1604907133]
+position = Vector2(674, 72)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -59)
+region_enabled = true
+region_rect = Rect2(108, 0, 12, 71)
+
+[node name="Slice13" type="Sprite2D" parent="World/RockBack" unique_id=892963986]
+position = Vector2(686, 74)
+texture = ExtResource("t_RockBack")
+centered = false
+offset = Vector2(0, -61)
+region_enabled = true
+region_rect = Rect2(120, 0, 15, 71)
+
+[node name="RockEdgeA" type="Node2D" parent="World" unique_id=325200520]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockEdgeA" unique_id=751238504]
+position = Vector2(203, 286)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 62)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockEdgeA" unique_id=120625227]
+position = Vector2(207, 290)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(4, 0, 32, 62)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockEdgeA" unique_id=1608667134]
+position = Vector2(239, 292)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(36, 0, 36, 62)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockEdgeA" unique_id=19595588]
+position = Vector2(275, 290)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 62)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockEdgeA" unique_id=1560051484]
+position = Vector2(279, 288)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 62)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockEdgeA" unique_id=682776498]
+position = Vector2(283, 284)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -34)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 62)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockEdgeA" unique_id=1603232157]
+position = Vector2(287, 282)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 62)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockEdgeA" unique_id=1293092730]
+position = Vector2(291, 280)
+texture = ExtResource("t_RockEdgeA")
+centered = false
+offset = Vector2(0, -30)
+region_enabled = true
+region_rect = Rect2(88, 0, 1, 62)
+
+[node name="RockEdgeColumn" type="Node2D" parent="World" unique_id=1008752515]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=457581336]
+position = Vector2(147, 292)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 81)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=1941442283]
+position = Vector2(151, 296)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(4, 0, 4, 81)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=1423103850]
+position = Vector2(155, 300)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(8, 0, 4, 81)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=911622615]
+position = Vector2(159, 302)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(12, 0, 24, 81)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=69680678]
+position = Vector2(183, 304)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -59)
+region_enabled = true
+region_rect = Rect2(36, 0, 12, 81)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=857093286]
+position = Vector2(195, 302)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(48, 0, 8, 81)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=1391373631]
+position = Vector2(203, 308)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -63)
+region_enabled = true
+region_rect = Rect2(56, 0, 4, 81)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockEdgeColumn" unique_id=1398917957]
+position = Vector2(207, 310)
+texture = ExtResource("t_RockEdgeColumn")
+centered = false
+offset = Vector2(0, -65)
+region_enabled = true
+region_rect = Rect2(60, 0, 2, 81)
+
+[node name="RockWestUpper" type="Node2D" parent="World" unique_id=610468607]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockWestUpper" unique_id=1773743273]
+position = Vector2(89, 442)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 78)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockWestUpper" unique_id=1240663609]
+position = Vector2(93, 444)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -45)
+region_enabled = true
+region_rect = Rect2(4, 0, 4, 78)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockWestUpper" unique_id=149687817]
+position = Vector2(97, 446)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 78)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockWestUpper" unique_id=1486583042]
+position = Vector2(105, 448)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(16, 0, 24, 78)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockWestUpper" unique_id=883022298]
+position = Vector2(129, 450)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -51)
+region_enabled = true
+region_rect = Rect2(40, 0, 8, 78)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockWestUpper" unique_id=959700197]
+position = Vector2(137, 448)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -49)
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 78)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockWestUpper" unique_id=174287363]
+position = Vector2(153, 446)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(64, 0, 12, 78)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockWestUpper" unique_id=17275540]
+position = Vector2(165, 444)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -45)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 78)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockWestUpper" unique_id=296851633]
+position = Vector2(169, 442)
+texture = ExtResource("t_RockWestUpper")
+centered = false
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(80, 0, 2, 78)
+
+[node name="RockWestLower" type="Node2D" parent="World" unique_id=1391536475]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockWestLower" unique_id=1227705098]
+position = Vector2(26, 472)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 48)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockWestLower" unique_id=1975048718]
+position = Vector2(38, 470)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -34)
+region_enabled = true
+region_rect = Rect2(12, 0, 8, 48)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockWestLower" unique_id=322340609]
+position = Vector2(46, 468)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(20, 0, 8, 48)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockWestLower" unique_id=1995441084]
+position = Vector2(54, 466)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -30)
+region_enabled = true
+region_rect = Rect2(28, 0, 12, 48)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockWestLower" unique_id=450125422]
+position = Vector2(66, 468)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 48)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockWestLower" unique_id=1146719653]
+position = Vector2(78, 470)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -34)
+region_enabled = true
+region_rect = Rect2(52, 0, 8, 48)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockWestLower" unique_id=736270073]
+position = Vector2(86, 472)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(60, 0, 12, 48)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockWestLower" unique_id=395609212]
+position = Vector2(98, 474)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 48)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockWestLower" unique_id=1487600052]
+position = Vector2(102, 472)
+texture = ExtResource("t_RockWestLower")
+centered = false
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(76, 0, 1, 48)
+
+[node name="RockNorthA" type="Node2D" parent="World" unique_id=2097716155]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockNorthA" unique_id=794285906]
+position = Vector2(794, 76)
+texture = ExtResource("t_RockNorthA")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 67)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockNorthA" unique_id=229260693]
+position = Vector2(802, 78)
+texture = ExtResource("t_RockNorthA")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 67)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockNorthA" unique_id=457668313]
+position = Vector2(810, 80)
+texture = ExtResource("t_RockNorthA")
+centered = false
+offset = Vector2(0, -52)
+region_enabled = true
+region_rect = Rect2(16, 0, 30, 67)
+
+[node name="RockNorthB" type="Node2D" parent="World" unique_id=1999579462]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockNorthB" unique_id=271567145]
+position = Vector2(869, 100)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -52)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 95)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockNorthB" unique_id=296164433]
+position = Vector2(873, 104)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -56)
+region_enabled = true
+region_rect = Rect2(4, 0, 32, 95)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockNorthB" unique_id=899738379]
+position = Vector2(905, 106)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -58)
+region_enabled = true
+region_rect = Rect2(36, 0, 4, 95)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockNorthB" unique_id=651143636]
+position = Vector2(909, 108)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -60)
+region_enabled = true
+region_rect = Rect2(40, 0, 8, 95)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockNorthB" unique_id=889533065]
+position = Vector2(917, 110)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -62)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 95)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockNorthB" unique_id=460524049]
+position = Vector2(921, 112)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(52, 0, 8, 95)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockNorthB" unique_id=1812920065]
+position = Vector2(929, 116)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -68)
+region_enabled = true
+region_rect = Rect2(60, 0, 4, 95)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockNorthB" unique_id=1999462454]
+position = Vector2(933, 118)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -70)
+region_enabled = true
+region_rect = Rect2(64, 0, 4, 95)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockNorthB" unique_id=672251488]
+position = Vector2(937, 120)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -72)
+region_enabled = true
+region_rect = Rect2(68, 0, 4, 95)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockNorthB" unique_id=725314286]
+position = Vector2(941, 124)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -76)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 95)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockNorthB" unique_id=1606848028]
+position = Vector2(945, 126)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -78)
+region_enabled = true
+region_rect = Rect2(76, 0, 8, 95)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockNorthB" unique_id=1702564304]
+position = Vector2(953, 128)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(84, 0, 12, 95)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockNorthB" unique_id=499056123]
+position = Vector2(965, 130)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -82)
+region_enabled = true
+region_rect = Rect2(96, 0, 4, 95)
+
+[node name="Slice13" type="Sprite2D" parent="World/RockNorthB" unique_id=2032431153]
+position = Vector2(969, 138)
+texture = ExtResource("t_RockNorthB")
+centered = false
+offset = Vector2(0, -90)
+region_enabled = true
+region_rect = Rect2(100, 0, 1, 95)
+
+[node name="RockUnderTower" type="Node2D" parent="World" unique_id=2093677793]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/RockUnderTower" unique_id=449040121]
+position = Vector2(1361, 398)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 82)
+
+[node name="Slice1" type="Sprite2D" parent="World/RockUnderTower" unique_id=2131802131]
+position = Vector2(1365, 402)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(4, 0, 8, 82)
+
+[node name="Slice2" type="Sprite2D" parent="World/RockUnderTower" unique_id=93852491]
+position = Vector2(1373, 404)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(12, 0, 20, 82)
+
+[node name="Slice3" type="Sprite2D" parent="World/RockUnderTower" unique_id=976834883]
+position = Vector2(1393, 402)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(32, 0, 8, 82)
+
+[node name="Slice4" type="Sprite2D" parent="World/RockUnderTower" unique_id=13479406]
+position = Vector2(1401, 404)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(40, 0, 28, 82)
+
+[node name="Slice5" type="Sprite2D" parent="World/RockUnderTower" unique_id=1430154255]
+position = Vector2(1429, 408)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -54)
+region_enabled = true
+region_rect = Rect2(68, 0, 4, 82)
+
+[node name="Slice6" type="Sprite2D" parent="World/RockUnderTower" unique_id=1216892513]
+position = Vector2(1433, 410)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -56)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 82)
+
+[node name="Slice7" type="Sprite2D" parent="World/RockUnderTower" unique_id=408500906]
+position = Vector2(1437, 412)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -58)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 82)
+
+[node name="Slice8" type="Sprite2D" parent="World/RockUnderTower" unique_id=2099285690]
+position = Vector2(1441, 414)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -60)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 82)
+
+[node name="Slice9" type="Sprite2D" parent="World/RockUnderTower" unique_id=302710434]
+position = Vector2(1445, 412)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -58)
+region_enabled = true
+region_rect = Rect2(84, 0, 12, 82)
+
+[node name="Slice10" type="Sprite2D" parent="World/RockUnderTower" unique_id=1168161728]
+position = Vector2(1457, 416)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -62)
+region_enabled = true
+region_rect = Rect2(96, 0, 4, 82)
+
+[node name="Slice11" type="Sprite2D" parent="World/RockUnderTower" unique_id=1564936667]
+position = Vector2(1461, 420)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -66)
+region_enabled = true
+region_rect = Rect2(100, 0, 4, 82)
+
+[node name="Slice12" type="Sprite2D" parent="World/RockUnderTower" unique_id=1531946702]
+position = Vector2(1465, 424)
+texture = ExtResource("t_RockUnderTower")
+centered = false
+offset = Vector2(0, -70)
+region_enabled = true
+region_rect = Rect2(104, 0, 8, 82)
+
+[node name="WallLeft" type="Node2D" parent="World" unique_id=1402007176]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/WallLeft" unique_id=1614946522]
+position = Vector2(1023, 144)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 162)
+
+[node name="Slice1" type="Sprite2D" parent="World/WallLeft" unique_id=1531330139]
+position = Vector2(1027, 146)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(4, 0, 4, 162)
+
+[node name="Slice2" type="Sprite2D" parent="World/WallLeft" unique_id=1619182341]
+position = Vector2(1031, 148)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -42)
+region_enabled = true
+region_rect = Rect2(8, 0, 4, 162)
+
+[node name="Slice3" type="Sprite2D" parent="World/WallLeft" unique_id=1133076029]
+position = Vector2(1035, 150)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(12, 0, 4, 162)
+
+[node name="Slice4" type="Sprite2D" parent="World/WallLeft" unique_id=2122466616]
+position = Vector2(1039, 152)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -46)
+region_enabled = true
+region_rect = Rect2(16, 0, 4, 162)
+
+[node name="Slice5" type="Sprite2D" parent="World/WallLeft" unique_id=882264072]
+position = Vector2(1043, 154)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(20, 0, 4, 162)
+
+[node name="Slice6" type="Sprite2D" parent="World/WallLeft" unique_id=329480053]
+position = Vector2(1047, 156)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -50)
+region_enabled = true
+region_rect = Rect2(24, 0, 4, 162)
+
+[node name="Slice7" type="Sprite2D" parent="World/WallLeft" unique_id=1964040729]
+position = Vector2(1051, 158)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -52)
+region_enabled = true
+region_rect = Rect2(28, 0, 8, 162)
+
+[node name="Slice8" type="Sprite2D" parent="World/WallLeft" unique_id=1020616649]
+position = Vector2(1059, 160)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -54)
+region_enabled = true
+region_rect = Rect2(36, 0, 4, 162)
+
+[node name="Slice9" type="Sprite2D" parent="World/WallLeft" unique_id=86286882]
+position = Vector2(1063, 162)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -56)
+region_enabled = true
+region_rect = Rect2(40, 0, 4, 162)
+
+[node name="Slice10" type="Sprite2D" parent="World/WallLeft" unique_id=1681089228]
+position = Vector2(1067, 164)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -58)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 162)
+
+[node name="Slice11" type="Sprite2D" parent="World/WallLeft" unique_id=1568291756]
+position = Vector2(1071, 166)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -60)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 162)
+
+[node name="Slice12" type="Sprite2D" parent="World/WallLeft" unique_id=2038030544]
+position = Vector2(1075, 168)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -62)
+region_enabled = true
+region_rect = Rect2(52, 0, 8, 162)
+
+[node name="Slice13" type="Sprite2D" parent="World/WallLeft" unique_id=652987306]
+position = Vector2(1083, 170)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(60, 0, 4, 162)
+
+[node name="Slice14" type="Sprite2D" parent="World/WallLeft" unique_id=739419967]
+position = Vector2(1087, 172)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -66)
+region_enabled = true
+region_rect = Rect2(64, 0, 8, 162)
+
+[node name="Slice15" type="Sprite2D" parent="World/WallLeft" unique_id=1003315469]
+position = Vector2(1095, 174)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -68)
+region_enabled = true
+region_rect = Rect2(72, 0, 8, 162)
+
+[node name="Slice16" type="Sprite2D" parent="World/WallLeft" unique_id=107941634]
+position = Vector2(1103, 176)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -70)
+region_enabled = true
+region_rect = Rect2(80, 0, 8, 162)
+
+[node name="Slice17" type="Sprite2D" parent="World/WallLeft" unique_id=1362401688]
+position = Vector2(1111, 178)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -72)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 162)
+
+[node name="Slice18" type="Sprite2D" parent="World/WallLeft" unique_id=1218006225]
+position = Vector2(1115, 180)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -74)
+region_enabled = true
+region_rect = Rect2(92, 0, 8, 162)
+
+[node name="Slice19" type="Sprite2D" parent="World/WallLeft" unique_id=1229713307]
+position = Vector2(1123, 182)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -76)
+region_enabled = true
+region_rect = Rect2(100, 0, 8, 162)
+
+[node name="Slice20" type="Sprite2D" parent="World/WallLeft" unique_id=311755595]
+position = Vector2(1131, 184)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -78)
+region_enabled = true
+region_rect = Rect2(108, 0, 4, 162)
+
+[node name="Slice21" type="Sprite2D" parent="World/WallLeft" unique_id=1502571147]
+position = Vector2(1135, 186)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(112, 0, 8, 162)
+
+[node name="Slice22" type="Sprite2D" parent="World/WallLeft" unique_id=1449331081]
+position = Vector2(1143, 188)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -82)
+region_enabled = true
+region_rect = Rect2(120, 0, 8, 162)
+
+[node name="Slice23" type="Sprite2D" parent="World/WallLeft" unique_id=314832649]
+position = Vector2(1151, 190)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -84)
+region_enabled = true
+region_rect = Rect2(128, 0, 8, 162)
+
+[node name="Slice24" type="Sprite2D" parent="World/WallLeft" unique_id=827427859]
+position = Vector2(1159, 192)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -86)
+region_enabled = true
+region_rect = Rect2(136, 0, 8, 162)
+
+[node name="Slice25" type="Sprite2D" parent="World/WallLeft" unique_id=1081681882]
+position = Vector2(1167, 194)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -88)
+region_enabled = true
+region_rect = Rect2(144, 0, 8, 162)
+
+[node name="Slice26" type="Sprite2D" parent="World/WallLeft" unique_id=834286139]
+position = Vector2(1175, 196)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -90)
+region_enabled = true
+region_rect = Rect2(152, 0, 8, 162)
+
+[node name="Slice27" type="Sprite2D" parent="World/WallLeft" unique_id=929540085]
+position = Vector2(1183, 198)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -92)
+region_enabled = true
+region_rect = Rect2(160, 0, 8, 162)
+
+[node name="Slice28" type="Sprite2D" parent="World/WallLeft" unique_id=1691143307]
+position = Vector2(1191, 200)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -94)
+region_enabled = true
+region_rect = Rect2(168, 0, 8, 162)
+
+[node name="Slice29" type="Sprite2D" parent="World/WallLeft" unique_id=1940302844]
+position = Vector2(1199, 202)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(176, 0, 8, 162)
+
+[node name="Slice30" type="Sprite2D" parent="World/WallLeft" unique_id=590529337]
+position = Vector2(1207, 204)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -98)
+region_enabled = true
+region_rect = Rect2(184, 0, 8, 162)
+
+[node name="Slice31" type="Sprite2D" parent="World/WallLeft" unique_id=972219218]
+position = Vector2(1215, 206)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -100)
+region_enabled = true
+region_rect = Rect2(192, 0, 12, 162)
+
+[node name="Slice32" type="Sprite2D" parent="World/WallLeft" unique_id=614168665]
+position = Vector2(1227, 208)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -102)
+region_enabled = true
+region_rect = Rect2(204, 0, 8, 162)
+
+[node name="Slice33" type="Sprite2D" parent="World/WallLeft" unique_id=1460194966]
+position = Vector2(1235, 210)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -104)
+region_enabled = true
+region_rect = Rect2(212, 0, 8, 162)
+
+[node name="Slice34" type="Sprite2D" parent="World/WallLeft" unique_id=2009564959]
+position = Vector2(1243, 212)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -106)
+region_enabled = true
+region_rect = Rect2(220, 0, 4, 162)
+
+[node name="Slice35" type="Sprite2D" parent="World/WallLeft" unique_id=435720594]
+position = Vector2(1247, 214)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -108)
+region_enabled = true
+region_rect = Rect2(224, 0, 8, 162)
+
+[node name="Slice36" type="Sprite2D" parent="World/WallLeft" unique_id=723697183]
+position = Vector2(1255, 216)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -110)
+region_enabled = true
+region_rect = Rect2(232, 0, 4, 162)
+
+[node name="Slice37" type="Sprite2D" parent="World/WallLeft" unique_id=734494134]
+position = Vector2(1259, 218)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -112)
+region_enabled = true
+region_rect = Rect2(236, 0, 4, 162)
+
+[node name="Slice38" type="Sprite2D" parent="World/WallLeft" unique_id=104571816]
+position = Vector2(1263, 220)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -114)
+region_enabled = true
+region_rect = Rect2(240, 0, 8, 162)
+
+[node name="Slice39" type="Sprite2D" parent="World/WallLeft" unique_id=454688372]
+position = Vector2(1271, 222)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -116)
+region_enabled = true
+region_rect = Rect2(248, 0, 4, 162)
+
+[node name="Slice40" type="Sprite2D" parent="World/WallLeft" unique_id=1372485177]
+position = Vector2(1275, 224)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -118)
+region_enabled = true
+region_rect = Rect2(252, 0, 8, 162)
+
+[node name="Slice41" type="Sprite2D" parent="World/WallLeft" unique_id=554168718]
+position = Vector2(1283, 226)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -120)
+region_enabled = true
+region_rect = Rect2(260, 0, 4, 162)
+
+[node name="Slice42" type="Sprite2D" parent="World/WallLeft" unique_id=523949755]
+position = Vector2(1287, 228)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -122)
+region_enabled = true
+region_rect = Rect2(264, 0, 4, 162)
+
+[node name="Slice43" type="Sprite2D" parent="World/WallLeft" unique_id=390678281]
+position = Vector2(1291, 230)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -124)
+region_enabled = true
+region_rect = Rect2(268, 0, 8, 162)
+
+[node name="Slice44" type="Sprite2D" parent="World/WallLeft" unique_id=1681647738]
+position = Vector2(1299, 232)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -126)
+region_enabled = true
+region_rect = Rect2(276, 0, 4, 162)
+
+[node name="Slice45" type="Sprite2D" parent="World/WallLeft" unique_id=10151674]
+position = Vector2(1303, 234)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -128)
+region_enabled = true
+region_rect = Rect2(280, 0, 4, 162)
+
+[node name="Slice46" type="Sprite2D" parent="World/WallLeft" unique_id=64507635]
+position = Vector2(1307, 236)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -130)
+region_enabled = true
+region_rect = Rect2(284, 0, 8, 162)
+
+[node name="Slice47" type="Sprite2D" parent="World/WallLeft" unique_id=1139935384]
+position = Vector2(1315, 238)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -132)
+region_enabled = true
+region_rect = Rect2(292, 0, 4, 162)
+
+[node name="Slice48" type="Sprite2D" parent="World/WallLeft" unique_id=1363025861]
+position = Vector2(1319, 240)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -134)
+region_enabled = true
+region_rect = Rect2(296, 0, 8, 162)
+
+[node name="Slice49" type="Sprite2D" parent="World/WallLeft" unique_id=602826435]
+position = Vector2(1327, 242)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -136)
+region_enabled = true
+region_rect = Rect2(304, 0, 8, 162)
+
+[node name="Slice50" type="Sprite2D" parent="World/WallLeft" unique_id=1640806118]
+position = Vector2(1335, 244)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -138)
+region_enabled = true
+region_rect = Rect2(312, 0, 4, 162)
+
+[node name="Slice51" type="Sprite2D" parent="World/WallLeft" unique_id=1287100630]
+position = Vector2(1339, 246)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -140)
+region_enabled = true
+region_rect = Rect2(316, 0, 8, 162)
+
+[node name="Slice52" type="Sprite2D" parent="World/WallLeft" unique_id=1751773257]
+position = Vector2(1347, 248)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -142)
+region_enabled = true
+region_rect = Rect2(324, 0, 8, 162)
+
+[node name="Slice53" type="Sprite2D" parent="World/WallLeft" unique_id=502670492]
+position = Vector2(1355, 250)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -144)
+region_enabled = true
+region_rect = Rect2(332, 0, 8, 162)
+
+[node name="Slice54" type="Sprite2D" parent="World/WallLeft" unique_id=1379764317]
+position = Vector2(1363, 252)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -146)
+region_enabled = true
+region_rect = Rect2(340, 0, 8, 162)
+
+[node name="Slice55" type="Sprite2D" parent="World/WallLeft" unique_id=2010358708]
+position = Vector2(1371, 254)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -148)
+region_enabled = true
+region_rect = Rect2(348, 0, 4, 162)
+
+[node name="Slice56" type="Sprite2D" parent="World/WallLeft" unique_id=1803769465]
+position = Vector2(1375, 256)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -150)
+region_enabled = true
+region_rect = Rect2(352, 0, 8, 162)
+
+[node name="Slice57" type="Sprite2D" parent="World/WallLeft" unique_id=1324760533]
+position = Vector2(1383, 258)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -152)
+region_enabled = true
+region_rect = Rect2(360, 0, 8, 162)
+
+[node name="Slice58" type="Sprite2D" parent="World/WallLeft" unique_id=1874527346]
+position = Vector2(1391, 260)
+texture = ExtResource("t_WallLeft")
+centered = false
+offset = Vector2(0, -154)
+region_enabled = true
+region_rect = Rect2(368, 0, 8, 162)
+
+[node name="Tower" type="Node2D" parent="World" unique_id=1199613804]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/Tower" unique_id=1601633158]
+position = Vector2(1375, 278)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -278)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 325)
+
+[node name="Slice1" type="Sprite2D" parent="World/Tower" unique_id=1735792174]
+position = Vector2(1383, 284)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -284)
+region_enabled = true
+region_rect = Rect2(8, 0, 32, 325)
+
+[node name="Slice2" type="Sprite2D" parent="World/Tower" unique_id=501323086]
+position = Vector2(1415, 286)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -286)
+region_enabled = true
+region_rect = Rect2(40, 0, 16, 325)
+
+[node name="Slice3" type="Sprite2D" parent="World/Tower" unique_id=401132376]
+position = Vector2(1431, 288)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -288)
+region_enabled = true
+region_rect = Rect2(56, 0, 8, 325)
+
+[node name="Slice4" type="Sprite2D" parent="World/Tower" unique_id=315148512]
+position = Vector2(1439, 290)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -290)
+region_enabled = true
+region_rect = Rect2(64, 0, 8, 325)
+
+[node name="Slice5" type="Sprite2D" parent="World/Tower" unique_id=694738785]
+position = Vector2(1447, 292)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -292)
+region_enabled = true
+region_rect = Rect2(72, 0, 8, 325)
+
+[node name="Slice6" type="Sprite2D" parent="World/Tower" unique_id=901799597]
+position = Vector2(1455, 294)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -294)
+region_enabled = true
+region_rect = Rect2(80, 0, 8, 325)
+
+[node name="Slice7" type="Sprite2D" parent="World/Tower" unique_id=2107323015]
+position = Vector2(1463, 286)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -286)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 325)
+
+[node name="Slice8" type="Sprite2D" parent="World/Tower" unique_id=166256954]
+position = Vector2(1467, 284)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -284)
+region_enabled = true
+region_rect = Rect2(92, 0, 16, 325)
+
+[node name="Slice9" type="Sprite2D" parent="World/Tower" unique_id=1905637568]
+position = Vector2(1483, 290)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -290)
+region_enabled = true
+region_rect = Rect2(108, 0, 4, 325)
+
+[node name="Slice10" type="Sprite2D" parent="World/Tower" unique_id=1038901494]
+position = Vector2(1487, 292)
+texture = ExtResource("t_Tower")
+centered = false
+offset = Vector2(0, -292)
+region_enabled = true
+region_rect = Rect2(112, 0, 15, 325)
+
+[node name="WallRight" type="Node2D" parent="World" unique_id=2142835157]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/WallRight" unique_id=1866620494]
+position = Vector2(1461, 298)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 200)
+
+[node name="Slice1" type="Sprite2D" parent="World/WallRight" unique_id=674045618]
+position = Vector2(1469, 300)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -55)
+region_enabled = true
+region_rect = Rect2(8, 0, 4, 200)
+
+[node name="Slice2" type="Sprite2D" parent="World/WallRight" unique_id=1918686309]
+position = Vector2(1473, 302)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -57)
+region_enabled = true
+region_rect = Rect2(12, 0, 8, 200)
+
+[node name="Slice3" type="Sprite2D" parent="World/WallRight" unique_id=539183808]
+position = Vector2(1481, 304)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -59)
+region_enabled = true
+region_rect = Rect2(20, 0, 4, 200)
+
+[node name="Slice4" type="Sprite2D" parent="World/WallRight" unique_id=856985426]
+position = Vector2(1485, 306)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -61)
+region_enabled = true
+region_rect = Rect2(24, 0, 4, 200)
+
+[node name="Slice5" type="Sprite2D" parent="World/WallRight" unique_id=1469802713]
+position = Vector2(1489, 310)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -65)
+region_enabled = true
+region_rect = Rect2(28, 0, 4, 200)
+
+[node name="Slice6" type="Sprite2D" parent="World/WallRight" unique_id=168214453]
+position = Vector2(1493, 314)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -69)
+region_enabled = true
+region_rect = Rect2(32, 0, 4, 200)
+
+[node name="Slice7" type="Sprite2D" parent="World/WallRight" unique_id=173642709]
+position = Vector2(1497, 318)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -73)
+region_enabled = true
+region_rect = Rect2(36, 0, 4, 200)
+
+[node name="Slice8" type="Sprite2D" parent="World/WallRight" unique_id=1999220429]
+position = Vector2(1501, 322)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -77)
+region_enabled = true
+region_rect = Rect2(40, 0, 4, 200)
+
+[node name="Slice9" type="Sprite2D" parent="World/WallRight" unique_id=1256061359]
+position = Vector2(1505, 326)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -81)
+region_enabled = true
+region_rect = Rect2(44, 0, 4, 200)
+
+[node name="Slice10" type="Sprite2D" parent="World/WallRight" unique_id=1602698311]
+position = Vector2(1509, 330)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -85)
+region_enabled = true
+region_rect = Rect2(48, 0, 4, 200)
+
+[node name="Slice11" type="Sprite2D" parent="World/WallRight" unique_id=322523495]
+position = Vector2(1513, 334)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -89)
+region_enabled = true
+region_rect = Rect2(52, 0, 4, 200)
+
+[node name="Slice12" type="Sprite2D" parent="World/WallRight" unique_id=666019248]
+position = Vector2(1517, 338)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -93)
+region_enabled = true
+region_rect = Rect2(56, 0, 4, 200)
+
+[node name="Slice13" type="Sprite2D" parent="World/WallRight" unique_id=165682547]
+position = Vector2(1521, 340)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(60, 0, 4, 200)
+
+[node name="Slice14" type="Sprite2D" parent="World/WallRight" unique_id=446326630]
+position = Vector2(1525, 344)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -99)
+region_enabled = true
+region_rect = Rect2(64, 0, 4, 200)
+
+[node name="Slice15" type="Sprite2D" parent="World/WallRight" unique_id=896333675]
+position = Vector2(1529, 348)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -103)
+region_enabled = true
+region_rect = Rect2(68, 0, 4, 200)
+
+[node name="Slice16" type="Sprite2D" parent="World/WallRight" unique_id=623719960]
+position = Vector2(1533, 352)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -107)
+region_enabled = true
+region_rect = Rect2(72, 0, 4, 200)
+
+[node name="Slice17" type="Sprite2D" parent="World/WallRight" unique_id=155826410]
+position = Vector2(1537, 356)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -111)
+region_enabled = true
+region_rect = Rect2(76, 0, 4, 200)
+
+[node name="Slice18" type="Sprite2D" parent="World/WallRight" unique_id=807901744]
+position = Vector2(1541, 358)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(80, 0, 4, 200)
+
+[node name="Slice19" type="Sprite2D" parent="World/WallRight" unique_id=1272010976]
+position = Vector2(1545, 362)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -117)
+region_enabled = true
+region_rect = Rect2(84, 0, 4, 200)
+
+[node name="Slice20" type="Sprite2D" parent="World/WallRight" unique_id=774747354]
+position = Vector2(1549, 364)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -119)
+region_enabled = true
+region_rect = Rect2(88, 0, 4, 200)
+
+[node name="Slice21" type="Sprite2D" parent="World/WallRight" unique_id=1105575044]
+position = Vector2(1553, 368)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -123)
+region_enabled = true
+region_rect = Rect2(92, 0, 4, 200)
+
+[node name="Slice22" type="Sprite2D" parent="World/WallRight" unique_id=1725509839]
+position = Vector2(1557, 372)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -127)
+region_enabled = true
+region_rect = Rect2(96, 0, 4, 200)
+
+[node name="Slice23" type="Sprite2D" parent="World/WallRight" unique_id=361885313]
+position = Vector2(1561, 374)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -129)
+region_enabled = true
+region_rect = Rect2(100, 0, 4, 200)
+
+[node name="Slice24" type="Sprite2D" parent="World/WallRight" unique_id=165830775]
+position = Vector2(1565, 378)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(104, 0, 4, 200)
+
+[node name="Slice25" type="Sprite2D" parent="World/WallRight" unique_id=1812297981]
+position = Vector2(1569, 382)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -137)
+region_enabled = true
+region_rect = Rect2(108, 0, 4, 200)
+
+[node name="Slice26" type="Sprite2D" parent="World/WallRight" unique_id=182672647]
+position = Vector2(1573, 386)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -141)
+region_enabled = true
+region_rect = Rect2(112, 0, 4, 200)
+
+[node name="Slice27" type="Sprite2D" parent="World/WallRight" unique_id=727910715]
+position = Vector2(1577, 390)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -145)
+region_enabled = true
+region_rect = Rect2(116, 0, 4, 200)
+
+[node name="Slice28" type="Sprite2D" parent="World/WallRight" unique_id=852101994]
+position = Vector2(1581, 394)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -149)
+region_enabled = true
+region_rect = Rect2(120, 0, 4, 200)
+
+[node name="Slice29" type="Sprite2D" parent="World/WallRight" unique_id=1427439300]
+position = Vector2(1585, 398)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -153)
+region_enabled = true
+region_rect = Rect2(124, 0, 4, 200)
+
+[node name="Slice30" type="Sprite2D" parent="World/WallRight" unique_id=1108098748]
+position = Vector2(1589, 402)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -157)
+region_enabled = true
+region_rect = Rect2(128, 0, 4, 200)
+
+[node name="Slice31" type="Sprite2D" parent="World/WallRight" unique_id=1120974648]
+position = Vector2(1593, 406)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -161)
+region_enabled = true
+region_rect = Rect2(132, 0, 4, 200)
+
+[node name="Slice32" type="Sprite2D" parent="World/WallRight" unique_id=1642002179]
+position = Vector2(1597, 410)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -165)
+region_enabled = true
+region_rect = Rect2(136, 0, 4, 200)
+
+[node name="Slice33" type="Sprite2D" parent="World/WallRight" unique_id=1737516664]
+position = Vector2(1601, 412)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -167)
+region_enabled = true
+region_rect = Rect2(140, 0, 4, 200)
+
+[node name="Slice34" type="Sprite2D" parent="World/WallRight" unique_id=1971334499]
+position = Vector2(1605, 416)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -171)
+region_enabled = true
+region_rect = Rect2(144, 0, 4, 200)
+
+[node name="Slice35" type="Sprite2D" parent="World/WallRight" unique_id=1846599465]
+position = Vector2(1609, 418)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -173)
+region_enabled = true
+region_rect = Rect2(148, 0, 4, 200)
+
+[node name="Slice36" type="Sprite2D" parent="World/WallRight" unique_id=1991536029]
+position = Vector2(1613, 420)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -175)
+region_enabled = true
+region_rect = Rect2(152, 0, 8, 200)
+
+[node name="Slice37" type="Sprite2D" parent="World/WallRight" unique_id=1770086746]
+position = Vector2(1621, 422)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -177)
+region_enabled = true
+region_rect = Rect2(160, 0, 4, 200)
+
+[node name="Slice38" type="Sprite2D" parent="World/WallRight" unique_id=1032367768]
+position = Vector2(1625, 416)
+texture = ExtResource("t_WallRight")
+centered = false
+offset = Vector2(0, -171)
+region_enabled = true
+region_rect = Rect2(164, 0, 8, 200)
+
+[node name="BushTopTree" type="Node2D" parent="World" unique_id=1038929466]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushTopTree" unique_id=1642072334]
+position = Vector2(386, 136)
+texture = ExtResource("t_BushTopTree")
+centered = false
+offset = Vector2(0, -136)
+region_enabled = true
+region_rect = Rect2(0, 0, 272, 171)
+
+[node name="BushTopLeft" type="Node2D" parent="World" unique_id=170652610]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushTopLeft" unique_id=1256393524]
+position = Vector2(191, 212)
+texture = ExtResource("t_BushTopLeft")
+centered = false
+offset = Vector2(0, -91)
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 114)
+
+[node name="BushTopMid" type="Node2D" parent="World" unique_id=868238879]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushTopMid" unique_id=291129601]
+position = Vector2(700, 116)
+texture = ExtResource("t_BushTopMid")
+centered = false
+offset = Vector2(0, -65)
+region_enabled = true
+region_rect = Rect2(0, 0, 101, 82)
+
+[node name="BushByWall" type="Node2D" parent="World" unique_id=1906396528]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushByWall" unique_id=902881846]
+position = Vector2(878, 176)
+texture = ExtResource("t_BushByWall")
+centered = false
+offset = Vector2(0, -53)
+region_enabled = true
+region_rect = Rect2(0, 0, 130, 73)
+
+[node name="BushWest" type="Node2D" parent="World" unique_id=214602407]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushWest" unique_id=1562932212]
+position = Vector2(0, 424)
+texture = ExtResource("t_BushWest")
+centered = false
+offset = Vector2(0, -104)
+region_enabled = true
+region_rect = Rect2(0, 0, 141, 133)
+
+[node name="BushWestRocks" type="Node2D" parent="World" unique_id=1337195402]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushWestRocks" unique_id=277668035]
+position = Vector2(154, 458)
+texture = ExtResource("t_BushWestRocks")
+centered = false
+offset = Vector2(0, -72)
+region_enabled = true
+region_rect = Rect2(0, 0, 149, 100)
+
+[node name="BushMidWest" type="Node2D" parent="World" unique_id=588035469]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushMidWest" unique_id=270667666]
+position = Vector2(372, 564)
+texture = ExtResource("t_BushMidWest")
+centered = false
+offset = Vector2(0, -62)
+region_enabled = true
+region_rect = Rect2(0, 0, 169, 94)
+
+[node name="BushByPillarL" type="Node2D" parent="World" unique_id=1993363713]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushByPillarL" unique_id=1385031162]
+position = Vector2(480, 720)
+texture = ExtResource("t_BushByPillarL")
+centered = false
+offset = Vector2(0, -105)
+region_enabled = true
+region_rect = Rect2(0, 0, 211, 161)
+
+[node name="BushByPillarR" type="Node2D" parent="World" unique_id=1697552824]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushByPillarR" unique_id=1705347361]
+position = Vector2(1050, 760)
+texture = ExtResource("t_BushByPillarR")
+centered = false
+offset = Vector2(0, -91)
+region_enabled = true
+region_rect = Rect2(0, 0, 181, 142)
+
+[node name="BushSouthEast" type="Node2D" parent="World" unique_id=406879370]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushSouthEast" unique_id=1360647188]
+position = Vector2(1200, 840)
+texture = ExtResource("t_BushSouthEast")
+centered = false
+offset = Vector2(0, -71)
+region_enabled = true
+region_rect = Rect2(0, 0, 146, 172)
+
+[node name="BushEastMid" type="Node2D" parent="World" unique_id=824422412]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushEastMid" unique_id=789425655]
+position = Vector2(1060, 540)
+texture = ExtResource("t_BushEastMid")
+centered = false
+offset = Vector2(0, -65)
+region_enabled = true
+region_rect = Rect2(0, 0, 156, 104)
+
+[node name="BushEastEdge" type="Node2D" parent="World" unique_id=1900823469]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushEastEdge" unique_id=1014178199]
+position = Vector2(1415, 668)
+texture = ExtResource("t_BushEastEdge")
+centered = false
+offset = Vector2(0, -78)
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 156)
+
+[node name="BushEastWall" type="Node2D" parent="World" unique_id=1843931652]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushEastWall" unique_id=996429137]
+position = Vector2(1470, 466)
+texture = ExtResource("t_BushEastWall")
+centered = false
+offset = Vector2(0, -56)
+region_enabled = true
+region_rect = Rect2(0, 0, 156, 85)
+
+[node name="BushSmallEast" type="Node2D" parent="World" unique_id=2098414509]
+y_sort_enabled = true
+
+[node name="Slice0" type="Sprite2D" parent="World/BushSmallEast" unique_id=238197425]
+position = Vector2(1070, 338)
+texture = ExtResource("t_BushSmallEast")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 0, 90, 46)
+
+[node name="Player" parent="World" unique_id=97086380 instance=ExtResource("p_player")]
+position = Vector2(836, 700)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1450509909]
+position = Vector2(836, 700)
+
+[node name="DebugDraw" type="Node2D" parent="." unique_id=1100419584]
+visible = false
+z_index = 100
+script = ExtResource("s_dbg")
+
+[node name="UI" parent="." unique_id=650444384 instance=ExtResource("p_ui")]

@@ -1,0 +1,67 @@
+name: Web build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot and export templates
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /tmp/godot/godot
+          dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dir"
+          unzip -q -j /tmp/templates.tpz 'templates/web_*' 'templates/version.txt' -d "$dir"
+
+      - name: Import project
+        run: /tmp/godot/godot --headless --path . --import 2>&1 | tee /tmp/import.log
+
+      - name: Smoke test (start the game and stop on script errors)
+        run: |
+          timeout 120 /tmp/godot/godot --headless --path . --quit-after 300 2>&1 | tee /tmp/run.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/run.log; then
+            echo "::error::Godot reported script errors"
+            exit 1
+          fi
+
+      - name: Export for the web
+        run: |
+          mkdir -p build/web
+          /tmp/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          test -f build/web/index.html && test -f build/web/index.wasm && test -f build/web/index.pck
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
