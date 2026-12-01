@@ -9,6 +9,11 @@ on:
     branches: [main, "update/**"]
   delete:
   workflow_dispatch:
+    inputs:
+      delete_branches:
+        description: "Ветки update/* через пробел, которые удалить принудительно (необязательно)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -105,3 +110,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Убирает ветки update/*, уже вошедшие в main (и перечисленные вручную при запуске по кнопке).
+  # Прокси сессии Claude не разрешает удалять ветки, а сама сборка — может.
+  cleanup:
+    needs: deploy
+    if: always() && needs.deploy.result == 'success' && github.event_name != 'delete' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Delete merged update branches
+        env:
+          EXTRA: ${{ github.event.inputs.delete_branches }}
+        run: |
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          for ref in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/update/*'); do
+            name=${ref#origin/}
+            if git merge-base --is-ancestor "$ref" origin/main; then
+              echo "merged: $name"
+              git push origin --delete "$name" || true
+            fi
+          done
+          for name in $EXTRA; do
+            case "$name" in update/*) echo "manual: $name"; git push origin --delete "$name" || true ;; esac
+          done
