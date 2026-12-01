@@ -14,8 +14,6 @@ signal menu_pressed
 
 var player: Node2D
 var boss: Node2D
-## Подсказка действия внизу экрана (пустая строка — скрыта).
-var prompt := ""
 
 var _screen: Control
 var _message := ""
@@ -86,9 +84,6 @@ func _draw_screen() -> void:
 		_bar(Rect2(left, y, width, height), boss.hp / boss.max_hp, _boss_ghost, fill)
 		UiStyle.text(_screen, Vector2(left - 40.0, y + height + 16.0 * zoom), title, 14, tint,
 				HORIZONTAL_ALIGNMENT_CENTER, width + 80.0)
-	if prompt != "":
-		var pulse := 0.75 + 0.25 * sin(_time * 7.0)
-		_banner(prompt, view.y - 150.0, 26, Color(UiStyle.GOLD, pulse), 1.0)
 	if _message_time > 0.0:
 		var alpha := clampf(_message_time * 2.0, 0.0, 1.0)
 		_banner(_message, 240.0, 22, Color(UiStyle.TEXT, alpha), alpha)
@@ -134,13 +129,7 @@ func _bar(area: Rect2, share: float, ghost: float, color: Color) -> void:
 	_screen.draw_rect(Rect2(inner.position, Vector2(filled.x, maxf(inner.size.y * 0.25, 2.0))), color.lightened(0.28))
 
 
-## Надпись по центру на каменной табличке.
-func _banner(line: String, y: float, size: int, color: Color, alpha: float) -> void:
+## Надпись по центру: просто текст с обводкой, без фона.
+func _banner(line: String, y: float, size: int, color: Color, _alpha: float) -> void:
 	var width := UiStyle.FONT.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	var left := (_screen.size.x - width) / 2.0
-	var area := Rect2(left - 30.0, y - size - 14.0, width + 60.0, size + 34.0)
-	# Табличка плавно гаснет вместе с текстом.
-	var board := UiStyle.plate()
-	board.modulate_color = Color(1.0, 1.0, 1.0, alpha)
-	_screen.draw_style_box(board, area)
-	UiStyle.text(_screen, Vector2(left, y), line, size, color)
+	UiStyle.text(_screen, Vector2((_screen.size.x - width) / 2.0, y), line, size, color)

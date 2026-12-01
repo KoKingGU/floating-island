@@ -62,7 +62,6 @@ func _ready() -> void:
 	world.add_child(_skull)
 	_skull.global_position = spot
 	_skull.summoned.connect(_on_skull_summoned)
-	_skull.too_far.connect(func() -> void: _hud.show_message("Подойдите ближе к столбу", 1.5))
 
 	# Экран возрождения должен быть поверх полосок и эффектов.
 	ui.layer = 3
@@ -77,8 +76,6 @@ func _ready() -> void:
 	menu = Menu.new()
 	menu.name = "Menu"
 	add_child(menu)
-	menu.started.connect(func() -> void:
-		_hud.show_message("Коснитесь столба в каменном круге, чтобы призвать мутанта", 5.0))
 	menu.settings_changed.connect(_apply_settings)
 	# Пока открыто главное меню, полоски не нужны.
 	menu.toggled.connect(func(_open: bool) -> void: _update_overlay())
@@ -100,21 +97,10 @@ func _update_overlay() -> void:
 
 
 func _process(_delta: float) -> void:
-	_hud.prompt = ""
-	if _skull.can_press() and player.is_targetable():
-		var distance := _skull.distance_to_player()
-		if distance < Skull.KEY_DISTANCE:
-			_hud.prompt = "E или щелчок по столбу — призвать мутанта"
-		elif distance < Skull.CLICK_DISTANCE:
-			_hud.prompt = "Щёлкните по столбу, чтобы призвать мутанта"
-
 	if _boss.is_downed() and not _finishing and player.is_targetable():
 		if player.global_position.distance_to(_boss.global_position) < FINISHER_DISTANCE:
-			_hud.prompt = "E — ДОБИВАНИЕ"
 			if Input.is_action_just_pressed("finisher"):
 				_start_finisher()
-		else:
-			_hud.prompt = "Мутант повержен — подойдите и добейте"
 
 	if is_instance_valid(_item) and _item.can_pick and player.is_targetable() \
 			and player.global_position.distance_to(_item.global_position) < 26.0:
@@ -126,7 +112,7 @@ func _process(_delta: float) -> void:
 func _give_weapon(id: String) -> void:
 	player.add_weapon(id)
 	var title: String = Weapons.DATA[id]["name"]
-	_hud.show_message("Получено: %s! Цифры — выбор оружия, Q — быстрая смена" % title, 5.0)
+	_hud.show_message("Получено: %s" % title, 3.0)
 
 
 func _on_skull_summoned() -> void:
@@ -135,12 +121,10 @@ func _on_skull_summoned() -> void:
 		return
 	_boss.reset()
 	_boss.appear()
-	_hud.show_message("Что-то поднимается из-под земли...", 2.5)
 
 
 func _start_finisher() -> void:
 	_finishing = true
-	_hud.prompt = ""
 	_hud.visible = false
 	var finisher := Finisher.new()
 	add_child(finisher)
