@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Полоски здоровья и выносливости, здоровье босса, подсказки и сообщения.
 
 const BOSS_NAME := "МУТАНТ-ПОЖИРАТЕЛЬ"
+const Weapons := preload("res://scripts/weapons.gd")
 
 var player: Node2D
 var boss: Node2D
@@ -21,6 +22,7 @@ func _ready() -> void:
 	_screen = Control.new()
 	_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_screen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_screen.draw.connect(_draw_screen)
 	add_child(_screen)
 
@@ -55,8 +57,7 @@ func _draw_screen() -> void:
 	if stamina < 0.2:
 		color = Color(0.9, 0.6, 0.2).lerp(Color(0.6, 0.25, 0.1), 0.5 + 0.5 * sin(_time * 12.0))
 	_bar(Vector2(16, 74), Vector2(260, 11), stamina, stamina, color)
-	var weapon := "Оружие: лунный меч" if player.has_sword else "Оружие: нож"
-	_label(font, Vector2(16, 106), weapon, 15)
+	_draw_weapons(font)
 	# Босс.
 	if boss.is_active():
 		var width := 620.0
@@ -75,6 +76,26 @@ func _draw_screen() -> void:
 		_centered(font, prompt, view.y - 110.0, 30, Color(0.88, 0.65, 1.0, pulse))
 	if _message_time > 0.0:
 		_centered(font, _message, 170.0, 28, Color(1, 0.94, 0.82, clampf(_message_time * 2.0, 0.0, 1.0)))
+
+
+## Ячейки оружия с номерами клавиш; выбранное подсвечено.
+func _draw_weapons(font: Font) -> void:
+	var cell := Vector2(52.0, 52.0)
+	var current: String = player.weapon
+	for i in player.weapons.size():
+		var data: Dictionary = Weapons.DATA[player.weapons[i]]
+		var at := Vector2(16.0 + i * (cell.x + 8.0), 94.0)
+		var chosen: bool = player.weapons[i] == current
+		var color: Color = data["color"]
+		_screen.draw_rect(Rect2(at, cell), Color(0.13, 0.07, 0.11, 0.9 if chosen else 0.65))
+		_screen.draw_texture_rect(data["icon"], Rect2(at + Vector2(2, 2), cell - Vector2(4, 4)), false,
+				Color.WHITE if chosen else Color(0.6, 0.55, 0.6, 0.8))
+		_screen.draw_rect(Rect2(at, cell), color if chosen else Color(0.45, 0.36, 0.42), false, 3.0 if chosen else 1.0)
+		_label(font, at + Vector2(4.0, 14.0), str(i + 1), 13)
+	var title: String = Weapons.DATA[current]["name"]
+	if player.weapons.size() > 1:
+		title += "   (Q — сменить)"
+	_label(font, Vector2(16, 166), title, 15)
 
 
 func _bar(at: Vector2, size: Vector2, share: float, ghost: float, color: Color) -> void:

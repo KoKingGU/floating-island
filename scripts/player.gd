@@ -45,39 +45,18 @@ enum State { NORMAL, ATTACKING, ROLLING, FALLING, DEAD, SPAWNING, CHARGING, HURT
 ## Сила тряски камеры при усиленном ударе (0 — выключить).
 @export var heavy_shake := 5.0
 
-## Урон, дальность и ширина дуги (в градусах) для каждого удара серии.
-const KNIFE_STATS: Array[Dictionary] = [
-	{"damage": 14.0, "reach": 46.0, "arc": 120.0},
-	{"damage": 18.0, "reach": 62.0, "arc": 70.0},
-	{"damage": 35.0, "reach": 60.0, "arc": 160.0},
-]
-const KNIFE_CHARGED := {"damage": 60.0, "reach": 72.0, "arc": 220.0}
-const SWORD_STATS: Array[Dictionary] = [
-	{"damage": 22.0, "reach": 74.0, "arc": 140.0},
-	{"damage": 28.0, "reach": 98.0, "arc": 70.0},
-	{"damage": 50.0, "reach": 90.0, "arc": 170.0},
-]
-const SWORD_CHARGED := {"damage": 40.0, "reach": 96.0, "arc": 220.0}
-const WAVE_DAMAGE := 45.0
-const Wave := preload("res://scripts/wave.gd")
-
-## Серия из трёх ударов по порядку.
-##   anim   — начало имени анимации;
-##   strike — кадры, во время которых персонаж делает выпад;
-##   lunge  — скорость выпада;
-##   chain  — с этого кадра уже может начаться следующий удар;
-##   power  — сила удара (пригодится, когда появятся враги).
-const COMBO: Array[Dictionary] = [
-	{"anim": "attack", "strike": [2, 3], "lunge": 70.0, "chain": 4, "power": 1.0},
-	{"anim": "thrust", "strike": [2, 3], "lunge": 210.0, "chain": 4, "power": 1.2},
-	{"anim": "heavy", "strike": [5, 6], "lunge": 130.0, "chain": 99, "power": 2.5},
-]
-## Номер кадра, в котором бьёт усиленный удар.
-const HEAVY_IMPACT_FRAME := 6
+const Weapons := preload("res://scripts/weapons.gd")
+const ThrownAxe := preload("res://scripts/thrown_axe.gd")
+const Lightning := preload("res://scripts/lightning.gd")
+const Effect := preload("res://scripts/effect.gd")
+## Сколько цифровых клавиш выбирают оружие.
+const WEAPON_KEYS := 9
 
 var hp := 100.0
 var stamina := 100.0
-var has_sword := false
+## Оружие, которое есть у персонажа (по порядку цифровых клавиш), и то, что в руках.
+var weapons: Array[String] = ["hands"]
+var weapon := "hands"
 ## Задаются из main.gd.
 var boss: Node2D
 var blood: Node2D
@@ -93,11 +72,13 @@ var _charge_timer := 0.0
 var _charge_step := 0
 var _charged := false
 var _hit_done := false
-var _wave_done := false
-var _swing_anim := ""
+var _impact_done := false
+## Описание текущего удара из weapons.gd.
+var _attack_move := {}
+var _previous_weapon := ""
+var _thrown: Node2D
+var _thrown_done := false
 var _death_tween: Tween
-## Сила текущего удара.
-var attack_power := 1.0
 var _combo_step := 0
 var _combo_queued := false
 var _combo_timer := 0.0
@@ -108,8 +89,6 @@ var is_invulnerable := false
 var _roll_direction := Vector2.DOWN
 var _roll_timer := 0.0
 var _cooldown_timer := 0.0
-## Белый полумесяц удара. Создаётся кодом в _setup_slash().
-var _slash: AnimatedSprite2D
 
 ## Контур земли в глобальных координатах. Задаётся из main.gd.
 var walk_area := PackedVector2Array()
@@ -133,13 +112,6 @@ const DIAGONAL_RELEASE_TIME := 0.07
 
 var _release_timer := 0.0
 
-const SLASH_TEXTURE: Texture2D = preload("res://assets/slash.png")
-## Порядок строк в slash.png.
-const SLASH_ROWS: Array[String] = [
-	"down", "down_right", "right", "up_right",
-	"up", "up_left", "left", "down_left",
-]
-
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var shadow: Polygon2D = $Shadow
 @onready var camera: Camera2D = $Camera2D
@@ -149,8 +121,6 @@ func _ready() -> void:
 	hp = max_hp
 	stamina = max_stamina
 	_setup_input()
-	_setup_slash()
-	sprite.frame_changed.connect(_sync_slash)
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle_down")
 
@@ -161,6 +131,8 @@ func _physics_process(delta: float) -> void:
 	_grace = maxf(_grace - delta, 0.0)
 	_update_shake(delta)
 	_update_stamina(delta)
+	if state in [State.NORMAL, State.CHARGING]:
+		_check_weapon_keys()
 	match state:
 		State.NORMAL:
 			_move(delta)
@@ -175,15 +147,16 @@ func _physics_process(delta: float) -> void:
 		State.HURT:
 			_hurt(delta)
 	_update_tint()
+	queue_redraw()
 
 
 func _move(delta: float) -> void:
 	if _wants_roll():
 		_start_roll()
 		return
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and not _weapon_away():
 		# Нажали вовремя — следующий удар серии, иначе серия начинается заново.
-		_start_charge((_combo_step + 1) % COMBO.size() if _combo_timer > 0.0 else 0)
+		_start_charge((_combo_step + 1) % _combo().size() if _combo_timer > 0.0 else 0)
 		return
 
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -230,6 +203,56 @@ func _facing_vector() -> Vector2:
 	return Vector2.from_angle(DIRECTIONS.find(facing) * PI / 4.0)
 
 
+## Есть ли это оружие у персонажа.
+func has_weapon(id: String) -> bool:
+	return id in weapons
+
+
+## Новое оружие сразу берётся в руки.
+func add_weapon(id: String) -> void:
+	if not has_weapon(id):
+		weapons.append(id)
+	equip(id)
+
+
+func equip(id: String) -> void:
+	if id == weapon or not has_weapon(id):
+		return
+	_previous_weapon = weapon
+	weapon = id
+	_combo_step = 0
+	_combo_timer = 0.0
+	_combo_queued = false
+	if state == State.CHARGING:
+		state = State.NORMAL
+
+
+## Цифры выбирают оружие по номеру, Q возвращает предыдущее.
+func _check_weapon_keys() -> void:
+	for i in mini(weapons.size(), WEAPON_KEYS):
+		if Input.is_action_just_pressed("weapon_%d" % (i + 1)):
+			equip(weapons[i])
+			return
+	if Input.is_action_just_pressed("weapon_swap") and weapons.size() > 1:
+		var next := _previous_weapon
+		if next == weapon or not has_weapon(next):
+			next = weapons[(weapons.find(weapon) + 1) % weapons.size()]
+		equip(next)
+
+
+func _combo() -> Array:
+	return Weapons.DATA[weapon]["combo"]
+
+
+func _anim_name(kind: String) -> String:
+	return weapon + "_" + kind + "_" + facing
+
+
+## Секира ещё летит — бить ею нечем.
+func _weapon_away() -> bool:
+	return weapon == "axe" and is_instance_valid(_thrown)
+
+
 func _start_attack(step: int, charged: bool = false) -> void:
 	# Перед ударом можно повернуться в сторону нажатых клавиш.
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -238,75 +261,119 @@ func _start_attack(step: int, charged: bool = false) -> void:
 		_update_facing(input, 0.0)
 
 	state = State.ATTACKING
-	_combo_step = step
+	_combo_step = step % _combo().size()
 	_combo_queued = false
 	_combo_timer = 0.0
 	_charged = charged
+	_attack_move = Weapons.DATA[weapon]["charged"] if charged else _combo()[_combo_step]
 	_hit_done = false
-	_wave_done = false
+	_impact_done = false
+	_thrown_done = false
 	# Обычные удары бесплатны, выносливость тратит только усиленный.
 	if charged:
 		_spend(charged_cost)
-	attack_power = 4.0 if charged else float(COMBO[step]["power"])
+	# В прыжке персонажа нельзя задеть, пока он не ударит о землю.
+	is_invulnerable = _attack_move.has("jump")
 	velocity *= 0.3
 	sprite.speed_scale = 1.0
-	# Усиленный удар начинается сразу со вспышки: замах уже сделан во время заряда.
-	_show_swing(COMBO[step]["anim"], 4 if charged else 0)
-
-
-## Запускает анимацию удара вместе с белым полумесяцем.
-func _show_swing(kind: String, first_frame: int) -> void:
-	var direction := _facing_vector()
-	var size := 1.0
-	if has_sword:
-		size = 1.7 if _charged else 1.45
-	elif _charged:
-		size = 1.35
-	_slash.animation = kind + "_" + facing
-	_slash.scale = Vector2(size, size)
-	_slash.position = Vector2(direction.x * 14.0 * size, -24.0 + direction.y * 10.0 * size)
-	# При ударе "от камеры" эффект рисуется позади персонажа.
-	_slash.show_behind_parent = direction.y < -0.1
-	_slash.visible = true
-	_swing_anim = _weapon_prefix() + kind + "_" + facing
-	sprite.play(_swing_anim)
-	sprite.frame = first_frame
-	_slash.frame = first_frame
-
-
-func _weapon_prefix() -> String:
-	return "sword_" if has_sword else ""
+	sprite.position = SPRITE_HOME
+	sprite.play(_anim_name(_attack_move["anim"]))
+	sprite.frame = 0
 
 
 func _attack(delta: float) -> void:
-	# Кувырком можно прервать удар.
-	if _wants_roll():
+	var airborne: bool = _attack_move.has("jump") and not _impact_done
+	# Кувырком можно прервать удар (но не прыжок).
+	if not airborne and _wants_roll():
 		_start_roll()
 		return
 
-	var hit: Dictionary = COMBO[_combo_step]
-	var has_next := _combo_step < COMBO.size() - 1 and not _charged
+	var has_next := _combo_step < _combo().size() - 1 and not _charged
 	# Нажатие во время удара запоминается.
 	if has_next and Input.is_action_just_pressed("attack"):
 		_combo_queued = true
-	if _combo_queued and sprite.frame >= int(hit["chain"]):
+	if _combo_queued and sprite.frame >= int(_attack_move["chain"]) and not _weapon_away():
 		_continue_combo()
 		return
 
 	var direction := _facing_vector()
-	var strike: Array = hit["strike"]
+	var striking: bool = sprite.frame in _attack_move["strike"]
 	# Выпад не должен сталкивать персонажа с обрыва.
-	if sprite.frame in strike and _is_ground(global_position + direction * 14.0):
-		velocity = direction * float(hit["lunge"]) * Vector2(1.0, vertical_factor)
+	if striking and _is_ground(global_position + direction * 14.0):
+		velocity = direction * float(_attack_move["lunge"]) * Vector2(1.0, vertical_factor)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, acceleration * 1.5 * delta)
 	move_and_slide()
-	if sprite.frame in strike:
-		_try_hit()
-	if _charged and has_sword and not _wave_done and sprite.frame >= HEAVY_IMPACT_FRAME:
-		_spawn_wave()
+
+	match String(_attack_move["type"]):
+		"melee":
+			if striking:
+				_try_hit()
+		"throw":
+			_update_throw()
+		"area":
+			if not _impact_done and sprite.frame >= int(_attack_move["impact"]):
+				_impact()
+	_update_jump()
 	if not _is_ground(global_position):
 		_start_fall()
+
+
+## Бросок: на третьем кадре секира вылетает, рука ждёт её возвращения.
+func _update_throw() -> void:
+	if not _thrown_done and sprite.frame >= 2:
+		_thrown_done = true
+		var direction := _facing_vector()
+		_thrown = ThrownAxe.new()
+		world.add_child(_thrown)
+		_thrown.global_position = global_position + direction * Vector2(18.0, 14.0)
+		_thrown.setup(self, direction, boss, float(_attack_move["damage"]))
+	if sprite.frame >= 4 and is_instance_valid(_thrown) and not _thrown.is_queued_for_deletion():
+		sprite.frame = 4
+		sprite.speed_scale = 0.0
+	else:
+		sprite.speed_scale = 1.0
+
+
+## Картинка поднимается над землёй, а тень остаётся внизу.
+func _update_jump() -> void:
+	if not _attack_move.has("jump"):
+		return
+	var heights: Array = _attack_move["jump"]
+	var now := mini(sprite.frame, heights.size() - 1)
+	var after := mini(now + 1, heights.size() - 1)
+	var height := lerpf(heights[now], heights[after], sprite.frame_progress)
+	if _impact_done:
+		height = 0.0
+	sprite.position = SPRITE_HOME + Vector2(0.0, -height)
+
+
+## Удар о землю по области; у усиленного от него расходятся молнии.
+func _impact() -> void:
+	_impact_done = true
+	is_invulnerable = false
+	var direction := _facing_vector()
+	var center := global_position + direction * float(_attack_move["offset"]) * Vector2(1.0, vertical_factor)
+	var radius := float(_attack_move["radius"])
+	add_shake(float(_attack_move["shake"]))
+	var ring := Effect.new()
+	ring.setup(Effect.Kind.RING, radius, 0.45)
+	world.add_child(ring)
+	ring.global_position = center
+	if boss != null and boss.can_be_hit():
+		var to: Vector2 = boss.global_position - center
+		to.y /= vertical_factor
+		if to.length() <= radius + boss.hurt_radius:
+			boss.take_hit(float(_attack_move["damage"]), direction, 0.0)
+	if _attack_move.has("bolt_radius"):
+		_spawn_lightning(center, float(_attack_move["bolt_radius"]), boss, float(_attack_move["bolt_damage"]))
+
+
+func _spawn_lightning(at: Vector2, radius: float, target: Node2D, damage: float) -> void:
+	var lightning := Lightning.new()
+	lightning.setup(radius, target, damage)
+	world.add_child(lightning)
+	lightning.global_position = at
 
 
 ## Если кнопку всё ещё держат, следующий удар начинает заряжаться.
@@ -320,32 +387,17 @@ func _continue_combo() -> void:
 func _try_hit() -> void:
 	if _hit_done or boss == null or not boss.can_be_hit():
 		return
-	var stats: Dictionary
-	if _charged:
-		stats = SWORD_CHARGED if has_sword else KNIFE_CHARGED
-	else:
-		stats = SWORD_STATS[_combo_step] if has_sword else KNIFE_STATS[_combo_step]
 	var to: Vector2 = boss.global_position - global_position
 	to.y /= vertical_factor
 	var distance: float = to.length() - boss.hurt_radius
-	if distance > float(stats["reach"]):
+	if distance > float(_attack_move["reach"]):
 		return
-	var half_arc := deg_to_rad(float(stats["arc"])) * 0.5
+	var half_arc := deg_to_rad(float(_attack_move["arc"])) * 0.5
 	if distance > 6.0 and absf(_facing_vector().angle_to(to)) > half_arc:
 		return
-	if boss.take_hit(float(stats["damage"]), to.normalized(), 0.0):
+	if boss.take_hit(float(_attack_move["damage"]), to.normalized(), 0.0):
 		_hit_done = true
-		add_shake(5.0 if _charged else 2.0)
-
-
-## Усиленный удар мечом выпускает волну, летящую вперёд.
-func _spawn_wave() -> void:
-	_wave_done = true
-	var wave := Wave.new()
-	world.add_child(wave)
-	var direction := _facing_vector()
-	wave.global_position = global_position + direction * Vector2(30.0, 24.0)
-	wave.setup(direction, boss, WAVE_DAMAGE)
+		add_shake(float(_attack_move["shake"]))
 
 
 func _start_charge(step: int) -> void:
@@ -353,8 +405,9 @@ func _start_charge(step: int) -> void:
 	_charge_step = step
 	_charge_timer = 0.0
 	_combo_queued = false
-	_slash.visible = false
+	is_invulnerable = false
 	sprite.speed_scale = 1.0
+	sprite.position = SPRITE_HOME
 
 
 func _charge(delta: float) -> void:
@@ -364,7 +417,7 @@ func _charge(delta: float) -> void:
 	_charge_timer += delta
 	if not Input.is_action_pressed("attack"):
 		if _charge_timer >= charge_time and stamina > 0.0:
-			_start_attack(COMBO.size() - 1, true)
+			_start_attack(0, true)
 		else:
 			_start_attack(_charge_step)
 		return
@@ -378,20 +431,29 @@ func _charge(delta: float) -> void:
 	if _charge_timer < tap_time:
 		sprite.play("idle_" + facing)
 	else:
-		# Поза замаха и белые искры, собирающиеся вокруг оружия.
-		sprite.animation = _weapon_prefix() + "heavy_" + facing
+		# Поза замаха; кольцо под ногами показывает заряд (см. _draw).
+		var pose: Array = Weapons.DATA[weapon]["pose"]
+		sprite.animation = _anim_name(pose[0])
 		sprite.pause()
-		sprite.frame = 3
-		var direction := _facing_vector()
-		var full := _charge_timer >= charge_time and stamina > 0.0
-		_slash.animation = "heavy_" + facing
-		_slash.frame = 1 + int(_charge_timer * (20.0 if full else 11.0)) % 4
-		_slash.scale = Vector2.ONE * (1.35 if full else 1.0)
-		_slash.position = Vector2(direction.x * 14.0, -24.0 + direction.y * 10.0)
-		_slash.show_behind_parent = false
-		_slash.visible = true
+		sprite.frame = pose[1]
 	if not _is_ground(global_position):
 		_start_fall()
+
+
+## Кольцо заряда под ногами.
+func _draw() -> void:
+	if state != State.CHARGING or _charge_timer < tap_time:
+		return
+	var share := clampf(_charge_timer / charge_time, 0.0, 1.0)
+	var color: Color = Weapons.DATA[weapon]["color"]
+	var full := share >= 1.0 and stamina > 0.0
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+	draw_arc(Vector2.ZERO, 19.0, -PI / 2.0, -PI / 2.0 + TAU * share, 40, Color(color, 0.95), 2.5)
+	if full:
+		for i in 6:
+			var angle := _charge_timer * 5.0 + i * TAU / 6.0
+			var out := Vector2.from_angle(angle)
+			draw_line(out * 22.0, out * (28.0 + 5.0 * sin(_charge_timer * 30.0 + i)), color, 1.5)
 
 
 func _spend(amount: float) -> void:
@@ -432,8 +494,9 @@ func take_damage(amount: float, from: Vector2) -> bool:
 		away = Vector2.DOWN
 	blood.burst(global_position, away, 22, 28.0, false)
 	add_shake(7.0)
-	_slash.visible = false
 	_combo_timer = 0.0
+	is_invulnerable = false
+	sprite.position = SPRITE_HOME
 	if hp <= 0.0:
 		_start_death(away)
 		return true
@@ -468,6 +531,7 @@ func _start_death(away: Vector2) -> void:
 	shadow.visible = false
 	sprite.modulate = Color.WHITE
 	sprite.speed_scale = 1.0
+	sprite.position = SPRITE_HOME
 	sprite.play("death_" + facing)
 	blood.burst(global_position, away, 40, 30.0, false)
 	_death_tween = create_tween()
@@ -499,15 +563,29 @@ func start_cinematic() -> void:
 	velocity = Vector2.ZERO
 	is_invulnerable = true
 	_charged = false
-	_slash.visible = false
+	_drop_thrown()
 	sprite.modulate = Color.WHITE
 	sprite.speed_scale = 1.0
+	sprite.position = SPRITE_HOME
 	sprite.play("idle_" + facing)
 
 
-func cinematic_swing(kind: String, big: bool) -> void:
-	_charged = big
-	_show_swing(kind, 4 if big else 1)
+## Удар во время добивания тем оружием, что в руках. big — завершающий.
+func cinematic_swing(index: int, big: bool, target_point: Vector2) -> void:
+	var data: Dictionary = Weapons.DATA[weapon]
+	var kinds: Array = data["finisher"]
+	var move: Dictionary = data["charged"] if big else {}
+	var kind: String = move["anim"] if big else kinds[index % kinds.size()]
+	sprite.speed_scale = 1.0
+	sprite.play(_anim_name(kind))
+	sprite.frame = 1
+	if big:
+		# Молнии здесь только для красоты: добивание уже решено.
+		if move.has("bolt_radius"):
+			sprite.frame = int(move["impact"]) - 2
+			_spawn_lightning(target_point, float(move["bolt_radius"]) * 1.25, null, 0.0)
+		else:
+			sprite.frame = 0
 
 
 func end_cinematic() -> void:
@@ -515,12 +593,13 @@ func end_cinematic() -> void:
 	is_invulnerable = false
 	_charged = false
 	_grace = 1.0
-	_slash.visible = false
 	sprite.play("idle_" + facing)
 
 
-func give_sword() -> void:
-	has_sword = true
+func _drop_thrown() -> void:
+	if is_instance_valid(_thrown):
+		_thrown.queue_free()
+	_thrown = null
 
 
 func _update_shake(delta: float) -> void:
@@ -545,7 +624,7 @@ func _start_roll() -> void:
 	_spend(roll_cost)
 	_combo_timer = 0.0
 	_roll_timer = 0.0
-	_slash.visible = false
+	sprite.position = SPRITE_HOME
 	sprite.speed_scale = 1.0
 	sprite.play("roll_" + facing)
 
@@ -567,7 +646,7 @@ func _roll(delta: float) -> void:
 func _end_action() -> void:
 	if state == State.ROLLING:
 		_cooldown_timer = roll_cooldown
-	elif not _charged and _combo_step < COMBO.size() - 1:
+	elif not _charged and _combo_step < _combo().size() - 1:
 		# Нажатие уже запомнено, но кадр "chain" не успел обработаться.
 		if _combo_queued:
 			_continue_combo()
@@ -575,7 +654,8 @@ func _end_action() -> void:
 		_combo_timer = combo_window
 	is_invulnerable = false
 	_charged = false
-	_slash.visible = false
+	sprite.speed_scale = 1.0
+	sprite.position = SPRITE_HOME
 	state = State.NORMAL
 	sprite.play("idle_" + facing)
 
@@ -583,37 +663,6 @@ func _end_action() -> void:
 func _on_animation_finished() -> void:
 	if state == State.ATTACKING or state == State.ROLLING:
 		_end_action()
-
-
-func _setup_slash() -> void:
-	# slash.png: кадр 160×160, по 8 строк (направлений) на каждый удар серии.
-	var frames := SpriteFrames.new()
-	frames.remove_animation("default")
-	for hit_index in COMBO.size():
-		var hit_name: String = COMBO[hit_index]["anim"]
-		for row in SLASH_ROWS.size():
-			var anim: String = hit_name + "_" + SLASH_ROWS[row]
-			frames.add_animation(anim)
-			for column in 10:
-				var atlas := AtlasTexture.new()
-				atlas.atlas = SLASH_TEXTURE
-				var y: int = (hit_index * SLASH_ROWS.size() + row) * 160
-				atlas.region = Rect2(column * 160, y, 160, 160)
-				frames.add_frame(anim, atlas)
-	_slash = AnimatedSprite2D.new()
-	_slash.name = "Slash"
-	_slash.sprite_frames = frames
-	_slash.visible = false
-	add_child(_slash)
-
-
-func _sync_slash() -> void:
-	# Кадр эффекта всегда совпадает с кадром удара.
-	if not state in [State.ATTACKING, State.CINEMATIC] or String(sprite.animation) != _swing_anim:
-		return
-	_slash.frame = sprite.frame
-	if (_charged or _combo_step == COMBO.size() - 1) and sprite.frame == HEAVY_IMPACT_FRAME:
-		add_shake(heavy_shake * (1.5 if _charged else 1.0))
 
 
 func _is_ground(point: Vector2) -> bool:
@@ -627,7 +676,7 @@ func _start_fall() -> void:
 	sprite.modulate = Color.WHITE
 	_fall_timer = 0.0
 	is_invulnerable = false
-	_slash.visible = false
+	sprite.position = SPRITE_HOME
 	# Если ниже по экрану есть земля, значит это дальний край острова:
 	# персонаж должен скрыться ЗА островом.
 	var behind := false
@@ -673,7 +722,7 @@ func respawn(point: Vector2) -> void:
 	_charged = false
 	_combo_timer = 0.0
 	camera_focus = Vector2.ZERO
-	_slash.visible = false
+	_drop_thrown()
 	global_position = point
 	velocity = Vector2.ZERO
 	z_index = 0
@@ -710,13 +759,16 @@ func _setup_input() -> void:
 	_add_action("attack", [KEY_J], JOY_BUTTON_X)
 	_add_action("dodge", [KEY_SPACE], JOY_BUTTON_B)
 	_add_action("finisher", [KEY_E], JOY_BUTTON_Y)
+	_add_action("weapon_swap", [KEY_Q], JOY_BUTTON_LEFT_SHOULDER)
+	for i in WEAPON_KEYS:
+		_add_action("weapon_%d" % (i + 1), [KEY_1 + i])
 	if not InputMap.action_get_events("attack").any(func(e: InputEvent) -> bool: return e is InputEventMouseButton):
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", click)
 
 
-func _add_action(action: String, keys: Array, button: JoyButton, axis: int = -1, axis_value: float = 0.0) -> void:
+func _add_action(action: String, keys: Array, button: int = -1, axis: int = -1, axis_value: float = 0.0) -> void:
 	if InputMap.has_action(action):
 		return
 	InputMap.add_action(action, 0.2)
@@ -724,9 +776,10 @@ func _add_action(action: String, keys: Array, button: JoyButton, axis: int = -1,
 		var key_event := InputEventKey.new()
 		key_event.physical_keycode = key
 		InputMap.action_add_event(action, key_event)
-	var button_event := InputEventJoypadButton.new()
-	button_event.button_index = button
-	InputMap.action_add_event(action, button_event)
+	if button >= 0:
+		var button_event := InputEventJoypadButton.new()
+		button_event.button_index = button as JoyButton
+		InputMap.action_add_event(action, button_event)
 	if axis >= 0:
 		var motion := InputEventJoypadMotion.new()
 		motion.axis = axis as JoyAxis

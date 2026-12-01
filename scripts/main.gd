@@ -5,7 +5,8 @@ const Blood := preload("res://scripts/blood.gd")
 const Boss := preload("res://scripts/boss.gd")
 const Hud := preload("res://scripts/hud.gd")
 const Finisher := preload("res://scripts/finisher.gd")
-const SwordItem := preload("res://scripts/sword_item.gd")
+const WeaponItem := preload("res://scripts/weapon_item.gd")
+const Weapons := preload("res://scripts/weapons.gd")
 const Skull := preload("res://scripts/skull.gd")
 
 ## Где появляется босс (центр каменного круга). Можно вместо этого
@@ -24,7 +25,7 @@ const FINISHER_DISTANCE := 125.0
 var _boss: Boss
 var _blood: Blood
 var _hud: Hud
-var _sword: SwordItem
+var _item: WeaponItem
 var _skull: Skull
 var _ground := PackedVector2Array()
 var _finishing := false
@@ -90,12 +91,17 @@ func _process(_delta: float) -> void:
 		else:
 			_hud.prompt = "Мутант повержен — подойдите и добейте"
 
-	if _sword != null and _sword.can_pick and player.is_targetable() \
-			and player.global_position.distance_to(_sword.global_position) < 26.0:
-		_sword.queue_free()
-		_sword = null
-		player.give_sword()
-		_hud.show_message("Получен лунный меч! Держите удар, чтобы выпустить волну", 5.0)
+	if is_instance_valid(_item) and _item.can_pick and player.is_targetable() \
+			and player.global_position.distance_to(_item.global_position) < 26.0:
+		_give_weapon(_item.weapon)
+		_item.queue_free()
+		_item = null
+
+
+func _give_weapon(id: String) -> void:
+	player.add_weapon(id)
+	var title: String = Weapons.DATA[id]["name"]
+	_hud.show_message("Получено: %s! Цифры — выбор оружия, Q — быстрая смена" % title, 5.0)
 
 
 func _on_skull_summoned() -> void:
@@ -125,19 +131,19 @@ func _on_finisher_finished(_multiplier: int) -> void:
 func _on_boss_died() -> void:
 	_hud.show_message("Мутант убит!", 3.0)
 	_skull.return_after(2.5)
-	# Меч выпадает один раз: не нужен, если он уже у персонажа или лежит на земле.
-	if player.has_sword or is_instance_valid(_sword):
+	# Секира выпадает один раз: не нужна, если она уже у персонажа или лежит на земле.
+	if player.has_weapon("axe") or is_instance_valid(_item):
 		return
-	_sword = SwordItem.new()
-	world.add_child(_sword)
-	# Меч падает перед тушей, на свободной земле.
+	_item = WeaponItem.new()
+	world.add_child(_item)
+	# Оружие падает перед тушей, на свободной земле.
 	var landing := _boss.global_position
 	for offset in [Vector2(0, 50), Vector2(-70, 20), Vector2(70, 20), Vector2(0, -45)]:
 		if _boss.is_free(_boss.global_position + offset):
 			landing = _boss.global_position + offset
 			break
-	_sword.global_position = landing
-	_sword.setup(_boss.global_position + Vector2(0.0, -50.0) - landing)
+	_item.global_position = landing
+	_item.setup("axe", _boss.global_position + Vector2(0.0, -50.0) - landing)
 
 
 func _on_respawn_requested() -> void:
@@ -154,3 +160,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.physical_keycode == KEY_F2:
 			# Для проверки: отнять у босса четверть здоровья.
 			_boss.take_hit(Boss.MAX_HP * 0.25, Vector2.UP, 0.0)
+		elif event.physical_keycode == KEY_F3:
+			# Для проверки: сразу получить секиру.
+			_give_weapon("axe")

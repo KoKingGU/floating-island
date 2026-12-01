@@ -149,9 +149,8 @@ func _multiplier() -> int:
 func _press() -> void:
 	_presses += 1
 	_gauge = minf(_gauge + PRESS_VALUE, 1.0)
-	var kinds: Array[String] = ["attack", "thrust", "attack"]
 	_player.face_towards(_boss.global_position)
-	_player.cinematic_swing(kinds[_presses % kinds.size()], false)
+	_player.cinematic_swing(_presses, false, _boss.global_position)
 	var direction := Vector2.from_angle(randf() * TAU)
 	_boss.execution_hit(direction, 14)
 	_player.add_shake(4.0)
@@ -162,7 +161,7 @@ func _strike() -> void:
 	_struck = true
 	_flash = 1.0
 	_player.face_towards(_boss.global_position)
-	_player.cinematic_swing("heavy", true)
+	_player.cinematic_swing(0, true, _boss.global_position)
 	_player.add_shake(16.0)
 	for i in 6:
 		_boss.execution_hit(Vector2.from_angle(i * TAU / 6.0), 30)
