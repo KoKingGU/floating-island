@@ -19,6 +19,7 @@ func _run() -> void:
 	await _wait(30)
 	_player = _main.get_node("World/Player")
 	_boss = _main.get_node("World/Boss")
+	await _check_menu()
 	_player.max_hp = 100000.0
 	_player.hp = 100000.0
 	var home := _player.global_position
@@ -78,6 +79,41 @@ func _run() -> void:
 
 	print("COMBAT FAIL" if _failed else "COMBAT OK")
 	quit(1 if _failed else 0)
+
+
+## Главное меню, настройки и пауза.
+func _check_menu() -> void:
+	var menu: Node = _main.menu
+	_check(menu.is_open() and paused, "при запуске не открылось главное меню")
+	menu._show_page("settings")
+	await process_frame
+	menu._zoom.value = 2.0
+	_check(is_equal_approx(_player.camera.zoom.x, 2.0), "зум из настроек не применился")
+	var saved: RefCounted = menu.Settings.new()
+	saved.load_file()
+	_check(is_equal_approx(saved.zoom, 2.0), "настройки не сохранились")
+	menu._reset_settings()
+	_check(is_equal_approx(_player.camera.zoom.x, 1.3), "зум по умолчанию не вернулся")
+	menu._show_page("controls")
+	menu._show_page("main")
+	menu.start_game()
+	await _wait(2)
+	_check(not menu.is_open() and not paused, "игра не началась")
+	await _key(KEY_ESCAPE)
+	_check(menu.is_open() and paused, "Esc не открыл паузу")
+	await _key(KEY_ESCAPE)
+	_check(not menu.is_open() and not paused, "Esc не закрыл паузу")
+
+
+func _key(code: Key) -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = down
+		Input.parse_input_event(event)
+		await process_frame
+		await process_frame
 
 
 ## Ставит живого босса справа от персонажа.

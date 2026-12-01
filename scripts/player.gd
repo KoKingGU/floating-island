@@ -29,7 +29,10 @@ enum State { NORMAL, ATTACKING, ROLLING, FALLING, DEAD, SPAWNING, CHARGING, HURT
 
 @export_group("Камера")
 ## Приближение камеры: меньше — видно больше карты. Заменяет Zoom у Camera2D.
+## При запуске берётся из настроек игрока (меню «Настройки»).
 @export var camera_zoom := 1.3
+## Доля тряски камеры от 0 до 1 (тоже из настроек).
+var shake_scale := 1.0
 
 @export_group("Движение")
 
@@ -124,7 +127,7 @@ var _release_timer := 0.0
 func _ready() -> void:
 	hp = max_hp
 	stamina = max_stamina
-	camera.zoom = Vector2(camera_zoom, camera_zoom)
+	set_camera_zoom(camera_zoom)
 	_setup_input()
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle_down")
@@ -553,6 +556,11 @@ func _finish_death() -> void:
 	died.emit()
 
 
+func set_camera_zoom(value: float) -> void:
+	camera_zoom = value
+	camera.zoom = Vector2(value, value)
+
+
 func add_shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 
@@ -609,7 +617,8 @@ func _drop_thrown() -> void:
 
 func _update_shake(delta: float) -> void:
 	_shake = move_toward(_shake, 0.0, 28.0 * delta)
-	camera.offset = camera_focus + Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
+	var jolt := _shake * shake_scale
+	camera.offset = camera_focus + Vector2(randf_range(-jolt, jolt), randf_range(-jolt, jolt))
 
 
 func _wants_roll() -> bool:

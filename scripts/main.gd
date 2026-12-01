@@ -8,6 +8,7 @@ const Finisher := preload("res://scripts/finisher.gd")
 const WeaponItem := preload("res://scripts/weapon_item.gd")
 const Weapons := preload("res://scripts/weapons.gd")
 const Skull := preload("res://scripts/skull.gd")
+const Menu := preload("res://scripts/menu.gd")
 
 ## Где появляется босс (центр каменного круга). Можно вместо этого
 ## добавить в main.tscn узел Marker2D с именем BossSpawn.
@@ -27,6 +28,7 @@ var _blood: Blood
 var _hud: Hud
 var _item: WeaponItem
 var _skull: Skull
+var menu: Menu
 var _ground := PackedVector2Array()
 var _finishing := false
 
@@ -71,7 +73,31 @@ func _ready() -> void:
 	player.fell_down.connect(ui.show_death_screen.bind("Вы сорвались в пропасть"))
 	player.died.connect(ui.show_death_screen.bind("Вы погибли"))
 	ui.respawn_requested.connect(_on_respawn_requested)
-	_hud.show_message("Коснитесь столба в каменном круге, чтобы призвать мутанта", 5.0)
+
+	menu = Menu.new()
+	menu.name = "Menu"
+	add_child(menu)
+	menu.started.connect(func() -> void:
+		_hud.show_message("Коснитесь столба в каменном круге, чтобы призвать мутанта", 5.0))
+	menu.settings_changed.connect(_apply_settings)
+	# Пока открыто главное меню, полоски и подсказка не нужны.
+	menu.toggled.connect(func(_open: bool) -> void: _update_overlay())
+	_hud.menu_pressed.connect(menu.open_pause)
+	# Камера должна менять зум и во время паузы.
+	player.camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	_apply_settings()
+	menu.open_start()
+
+
+func _apply_settings() -> void:
+	player.set_camera_zoom(menu.settings.zoom)
+	player.shake_scale = menu.settings.shake
+	_update_overlay()
+
+
+func _update_overlay() -> void:
+	_hud.visible = not _finishing and not (menu.is_open() and menu.at_start)
+	ui.set_hints(menu.settings.hints and not menu.is_open())
 
 
 func _process(_delta: float) -> void:
@@ -125,7 +151,7 @@ func _start_finisher() -> void:
 
 func _on_finisher_finished(_multiplier: int) -> void:
 	_finishing = false
-	_hud.visible = true
+	_update_overlay()
 
 
 func _on_boss_died() -> void:

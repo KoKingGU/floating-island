@@ -15,6 +15,7 @@ const PRESS_VALUE := 0.075
 ## Во сколько раз камера приближается во время добивания.
 const ZOOM_IN := 1.3
 const Effect := preload("res://scripts/effect.gd")
+const UiStyle := preload("res://scripts/ui_style.gd")
 
 const SHADER_CODE := """
 shader_type canvas_item;
@@ -32,8 +33,6 @@ void fragment() {
 """
 
 var _player: Node2D
-var _zoom_normal := Vector2.ONE
-var _zoom_close := Vector2.ONE
 var _boss: Node2D
 var _world: Node2D
 var _step: Step = Step.INTRO
@@ -51,8 +50,6 @@ var _to := Vector2.ZERO
 
 func start(player: Node2D, boss: Node2D, world: Node2D, walk_area: PackedVector2Array) -> void:
 	_player = player
-	_zoom_normal = player.camera.zoom
-	_zoom_close = _zoom_normal * ZOOM_IN
 	_boss = boss
 	_world = world
 	layer = 1
@@ -97,6 +94,9 @@ func _process(delta: float) -> void:
 	_flash = maxf(_flash - delta * 2.5, 0.0)
 	var amount := 1.0
 	var camera: Camera2D = _player.camera
+	# Обычный зум берётся из настроек: их можно поменять и во время добивания.
+	var zoom_normal: Vector2 = Vector2.ONE * _player.camera_zoom
+	var zoom_close := zoom_normal * ZOOM_IN
 	var focus: Vector2 = (_boss.global_position - _player.global_position) * 0.5 + Vector2(0.0, -16.0)
 	match _step:
 		Step.INTRO:
@@ -104,7 +104,7 @@ func _process(delta: float) -> void:
 			amount = t
 			_player.global_position = _from.lerp(_to, minf(t * 1.6, 1.0))
 			_player.face_towards(_boss.global_position)
-			camera.zoom = _zoom_normal.lerp(_zoom_close, t)
+			camera.zoom = zoom_normal.lerp(zoom_close, t)
 			_player.camera_focus = focus * t
 			if _time >= INTRO_TIME:
 				_next(Step.MASH)
@@ -126,10 +126,10 @@ func _process(delta: float) -> void:
 		Step.OUTRO:
 			var t := smoothstep(0.0, 1.0, _time / OUTRO_TIME)
 			amount = 1.0 - t
-			camera.zoom = _zoom_close.lerp(_zoom_normal, t)
+			camera.zoom = zoom_close.lerp(zoom_normal, t)
 			_player.camera_focus = focus * (1.0 - t)
 			if _time >= OUTRO_TIME:
-				camera.zoom = _zoom_normal
+				camera.zoom = zoom_normal
 				_player.camera_focus = Vector2.ZERO
 				_player.end_cinematic()
 				_blade.queue_free()
@@ -199,7 +199,7 @@ func _draw_blade() -> void:
 
 
 func _draw_screen() -> void:
-	var font := ThemeDB.fallback_font
+	var font := UiStyle.FONT
 	var view := _screen.size
 	if _flash > 0.0:
 		_screen.draw_rect(Rect2(Vector2.ZERO, view), Color(1, 0.97, 1, _flash * 0.8))
