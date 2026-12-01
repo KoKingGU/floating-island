@@ -5,6 +5,14 @@
 2. В Godot нажмите «Импорт», выберите файл `project.godot`.
 3. Нажмите F5.
 
+
+## Обновления, предпросмотр и откат
+- Основная игра: https://kokinggu.github.io/floating-island/ (ветка `main`).
+- Каждое обновление сначала попадает в ветку `update/<имя>` и доступно для проверки по адресу
+  https://kokinggu.github.io/floating-island/preview/<имя>/ — список: …/floating-island/preview/
+- В основную игру обновление попадает только после подтверждения.
+- Версии и откат — см. RELEASES.md (Actions → Rollback).
+
 ## Управление
 | Действие | Клавиши |
 |---|---|

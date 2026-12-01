@@ -1,39 +1,31 @@
 name: Web build
 
+# main            — основная игра: https://kokinggu.github.io/floating-island/
+# update/<имя>    — обновление на проверке: .../floating-island/preview/<имя>/
+# Сайт собирается целиком (основная игра + все ветки update/*) и публикуется с main.
+
 on:
   push:
-    branches: [main]
+    branches: [main, "update/**"]
+  delete:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 env:
   GODOT_VERSION: "4.7.2"
 
 jobs:
-  build:
+  test:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Godot and export templates
-        run: |
-          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
-          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
-          unzip -q /tmp/godot.zip -d /tmp/godot
-          mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /tmp/godot/godot
-          dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          mkdir -p "$dir"
-          unzip -q -j /tmp/templates.tpz 'templates/web_*' 'templates/version.txt' -d "$dir"
+      - name: Install Godot
+        run: bash .github/scripts/install_godot.sh
 
       - name: Import project
         run: /tmp/godot/godot --headless --path . --import 2>&1 | tee /tmp/import.log
@@ -56,34 +48,55 @@ jobs:
           fi
           grep -q "COMBAT OK" /tmp/combat.log
 
-      - name: Stamp the build version
-        run: |
-          sed -i "s/^config\/name=.*/&\nconfig\/version=\"$(TZ=Asia/Tashkent date +%d.%m\ %H:%M)\"/" project.godot
-          grep config/version project.godot
+  # Ветка обновления прошла проверки — пересобрать сайт с её предпросмотром.
+  # (Публиковать сайт разрешено только с main, поэтому сборка запускается там.)
+  request-site:
+    needs: test
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run web.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
-      - name: Export for the web
-        run: |
-          mkdir -p build/web
-          /tmp/godot/godot --headless --path . --export-release "Web" build/web/index.html
-          test -f build/web/index.html && test -f build/web/index.wasm && test -f build/web/index.pck
+  build:
+    needs: test
+    if: >-
+      always() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main') &&
+      needs.test.result != 'failure' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: pages-build
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Give the game data a new name so browsers never reuse an old copy
-        run: |
-          cd build/web
-          pack="index-${GITHUB_SHA::7}.pck"
-          mv index.pck "$pack"
-          sed -i "s/\"index\.pck\":/\"$pack\":/; s/\"executable\":\"index\"/\"executable\":\"index\",\"mainPack\":\"$pack\"/" index.html
-          grep -q "\"mainPack\":\"$pack\"" index.html
-          grep -q "\"$pack\":" index.html
-          grep -o 'GODOT_CONFIG = {[^;]*' index.html
+      - name: Install Godot and export templates
+        run: bash .github/scripts/install_godot.sh templates
+
+      - name: Build the game and all previews
+        run: bash .github/scripts/build_site.sh
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
