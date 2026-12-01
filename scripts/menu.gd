@@ -180,8 +180,8 @@ func _gap(parent: Node, height: float) -> void:
 
 
 func _build_main() -> void:
-	var list := _make_page("main", 520.0)
-	_title = _label(list, "", 40, UiStyle.GOLD)
+	var list := _make_page("main", 560.0)
+	_title = _label(list, "", 36, UiStyle.GOLD)
 	_subtitle = _label(list, "руины над бездной", 18, UiStyle.MUTED)
 	_gap(list, 8.0)
 	_play = _button(list, "Играть", start_game)
@@ -230,7 +230,7 @@ func _build_settings() -> void:
 	var shake := _slider(list, "Тряска камеры", 0.0, 1.0, 0.1)
 	_shake = shake[0]
 	_shake_value = shake[1]
-	_hints = _button(_row(list, "Подсказки управления"), "", _toggle_hints, 260.0)
+	_hints = _button(_row(list, "Подсказки"), "", _toggle_hints, 260.0)
 	_fullscreen = _button(_row(list, "Полный экран"), "", _toggle_fullscreen, 260.0)
 	_gap(list, 4.0)
 	var buttons := HBoxContainer.new()

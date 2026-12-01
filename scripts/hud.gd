@@ -47,7 +47,7 @@ func _ready() -> void:
 	button.add_theme_font_size_override("font_size", 16)
 	button.focus_mode = Control.FOCUS_NONE
 	button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	button.offset_left = -196.0
+	button.offset_left = -226.0
 	button.offset_right = -14.0
 	button.offset_top = 12.0
 	button.offset_bottom = 58.0
@@ -95,7 +95,7 @@ func _draw_screen() -> void:
 		_banner(prompt, view.y - 150.0, 26, Color(UiStyle.GOLD, pulse), 1.0)
 	if _message_time > 0.0:
 		var alpha := clampf(_message_time * 2.0, 0.0, 1.0)
-		_banner(_message, 176.0, 22, Color(UiStyle.TEXT, alpha), alpha)
+		_banner(_message, 240.0, 22, Color(UiStyle.TEXT, alpha), alpha)
 
 
 ## Здоровье, выносливость и оружие в левом верхнем углу.
