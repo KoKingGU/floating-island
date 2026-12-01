@@ -90,6 +90,8 @@ jobs:
 
   deploy:
     needs: build
+    # Без always() шаг пропускается, когда тесты не запускались (сборка по кнопке или после отката).
+    if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       pages: write
