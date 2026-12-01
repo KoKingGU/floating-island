@@ -31,17 +31,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Строки таблицы версий: | версия | коммит | описание |, новые сверху.
+          rows=$(grep -E '^\| v[0-9]' RELEASES.md)
           if [ -z "$TARGET" ]; then
-            TARGET=$(git tag -l 'v*' --sort=-refname | sed -n 2p)
+            TARGET=$(echo "$rows" | sed -n 2p | awk -F'|' '{gsub(/ /,"",$2); print $2}')
           fi
-          if ! git rev-parse -q --verify "refs/tags/$TARGET" > /dev/null; then
+          COMMIT=$(echo "$rows" | awk -F'|' -v v="$TARGET" '{gsub(/ /,"",$2); gsub(/ /,"",$3)} $2==v {print $3}')
+          if [ -z "$COMMIT" ] || ! git rev-parse -q --verify "$COMMIT^{commit}" > /dev/null; then
             echo "::error::Нет версии «$TARGET». Список версий — в RELEASES.md"
             exit 1
           fi
           echo "Откат к версии $TARGET"
           # Игра берётся из выбранной версии, а сборка, правила и список версий остаются текущими.
           git rm -rq .
-          git checkout "$TARGET" -- .
+          git checkout "$COMMIT" -- .
           git checkout HEAD -- .github CLAUDE.md RELEASES.md
           git add -A
           if git diff --cached --quiet; then
@@ -49,7 +52,7 @@ jobs:
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Rollback to $TARGET"
+            commit -qm "Rollback to $TARGET ($COMMIT)"
           git push origin HEAD:main
           # Коммит от имени Actions сам сборку не запускает — запускаем её явно.
           gh workflow run web.yml --ref main -R "$GITHUB_REPOSITORY"
