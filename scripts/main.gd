@@ -80,7 +80,7 @@ func _ready() -> void:
 	menu.started.connect(func() -> void:
 		_hud.show_message("Коснитесь столба в каменном круге, чтобы призвать мутанта", 5.0))
 	menu.settings_changed.connect(_apply_settings)
-	# Пока открыто главное меню, полоски и подсказка не нужны.
+	# Пока открыто главное меню, полоски не нужны.
 	menu.toggled.connect(func(_open: bool) -> void: _update_overlay())
 	_hud.menu_pressed.connect(menu.open_pause)
 	# Камера должна менять зум и во время паузы.
@@ -97,7 +97,6 @@ func _apply_settings() -> void:
 
 func _update_overlay() -> void:
 	_hud.visible = not _finishing and not (menu.is_open() and menu.at_start)
-	ui.set_hints(menu.settings.hints and not menu.is_open())
 
 
 func _process(_delta: float) -> void:

@@ -40,7 +40,6 @@ var _zoom: HSlider
 var _zoom_value: Label
 var _shake: HSlider
 var _shake_value: Label
-var _hints: Button
 var _fullscreen: Button
 
 
@@ -230,7 +229,6 @@ func _build_settings() -> void:
 	var shake := _slider(list, "Тряска камеры", 0.0, 1.0, 0.1)
 	_shake = shake[0]
 	_shake_value = shake[1]
-	_hints = _button(_row(list, "Подсказки"), "", _toggle_hints, 260.0)
 	_fullscreen = _button(_row(list, "Полный экран"), "", _toggle_fullscreen, 260.0)
 	_gap(list, 4.0)
 	var buttons := HBoxContainer.new()
@@ -269,7 +267,6 @@ func _refresh_settings() -> void:
 	_shake.set_value_no_signal(settings.shake)
 	_zoom_value.text = "%.1f" % settings.zoom
 	_shake_value.text = "%d%%" % roundi(settings.shake * 100.0)
-	_hints.text = "Показаны" if settings.hints else "Скрыты"
 	var mode := DisplayServer.window_get_mode()
 	_fullscreen.text = "Включён" if mode == DisplayServer.WINDOW_MODE_FULLSCREEN else "Выключен"
 
@@ -278,11 +275,6 @@ func _apply_settings() -> void:
 	_refresh_settings()
 	settings.save_file()
 	settings_changed.emit()
-
-
-func _toggle_hints() -> void:
-	settings.hints = not settings.hints
-	_apply_settings()
 
 
 func _toggle_fullscreen() -> void:
