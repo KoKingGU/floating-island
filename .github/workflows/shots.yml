@@ -3,7 +3,7 @@ name: Interface screenshots
 on:
   push:
     branches: [main]
-    paths: ["scripts/menu.gd", "scripts/hud.gd", "scripts/ui_style.gd", "scripts/ui.gd", "scenes/ui.tscn", "assets/ui/**", ".github/workflows/shots.yml"]
+    paths: ["scripts/menu.gd", "scripts/hud.gd", "scripts/ui_style.gd", "scripts/ui.gd", "scenes/ui.tscn", "assets/ui/**", ".github/workflows/shots.yml", "tests/ui_shots.gd"]
   workflow_dispatch:
 
 permissions:

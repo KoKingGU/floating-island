@@ -15,6 +15,9 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(_main)
+	# _ready срабатывает только после первого кадра.
+	await process_frame
+	await process_frame
 	var menu: Node = _main.menu
 	await _shot("1_title")
 	menu._show_page("settings")
