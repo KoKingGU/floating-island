@@ -187,6 +187,10 @@ func _build_main() -> void:
 	_button(list, "Настройки", _show_page.bind("settings"))
 	_button(list, "Управление", _show_page.bind("controls"))
 	_to_title = _button(list, "В главное меню", _restart)
+	# Номер сборки: по нему видно, загрузилась ли свежая версия.
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	if version != "":
+		_label(list, "версия " + version, 13, UiStyle.MUTED)
 
 
 ## Игра начинается заново и открывается главное меню.
