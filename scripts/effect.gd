@@ -35,12 +35,13 @@ func _draw() -> void:
 	var t := clampf(_time / duration, 0.0, 1.0)
 	match kind:
 		Kind.MARKER:
-			# Предупреждение: сюда сейчас ударят.
-			var pulse := 0.5 + 0.5 * sin(_time * 18.0)
+			# Предупреждение: мягкая тень там, куда сейчас ударят.
+			# Она растёт и темнеет по мере приближения удара.
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-			draw_circle(Vector2.ZERO, radius, Color(0.75, 0.12, 0.08, 0.18 + 0.12 * pulse))
-			draw_circle(Vector2.ZERO, radius * t, Color(0.85, 0.2, 0.1, 0.25))
-			draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(1.0, 0.45, 0.25, 0.85), 1.5)
+			var shade := Color(0.02, 0.03, 0.01)
+			# Бледный край сразу показывает всю опасную область.
+			_soft_circle(radius, Color(shade, 0.2 * minf(t * 4.0, 1.0)))
+			_soft_circle(radius * lerpf(0.3, 1.0, t), Color(shade, lerpf(0.25, 0.6, t)))
 		Kind.RING:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
 			var grow := radius * (0.25 + 0.75 * sqrt(t))
@@ -63,3 +64,12 @@ func _draw() -> void:
 			shape.append_array(inner)
 			draw_colored_polygon(shape, Color(0.94, 0.94, 0.92, 1.0 - t * t))
 			draw_polyline(outer, Color(0.74, 0.75, 0.82, 1.0 - t), 2.0)
+
+
+## Круг с размытым краем: несколько полупрозрачных слоёв друг в друге.
+func _soft_circle(size: float, color: Color) -> void:
+	const LAYERS := 5
+	# Прозрачность слоя подобрана так, чтобы в центре получилась color.a.
+	var layer := 1.0 - pow(1.0 - color.a, 1.0 / LAYERS)
+	for i in LAYERS:
+		draw_circle(Vector2.ZERO, size * (1.05 - i * 0.09), Color(color, layer))
