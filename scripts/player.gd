@@ -27,6 +27,10 @@ enum State { NORMAL, ATTACKING, ROLLING, FALLING, DEAD, SPAWNING, CHARGING, HURT
 @export var tap_time := 0.16
 @export var charge_walk_speed := 40.0
 
+@export_group("Камера")
+## Приближение камеры: меньше — видно больше карты. Заменяет Zoom у Camera2D.
+@export var camera_zoom := 1.3
+
 @export_group("Движение")
 
 @export var walk_speed := 110.0
@@ -120,6 +124,7 @@ var _release_timer := 0.0
 func _ready() -> void:
 	hp = max_hp
 	stamina = max_stamina
+	camera.zoom = Vector2(camera_zoom, camera_zoom)
 	_setup_input()
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle_down")
